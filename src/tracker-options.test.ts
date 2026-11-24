@@ -21,6 +21,7 @@ it("every option of the tracker commands runs over a synced copy", async () => {
       .split(/\W+/)
       .find((one) => one.length > 2) ?? ref
   for (const argv of [
+    ["sync", "--allow-deletions", "5"],
     ["issues", "list", "--limit", "1", "--page", "1"],
     ["issues", "show", ref],
     ["issues", "search", word, "--limit", "1", "--page", "1"],
