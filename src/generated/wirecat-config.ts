@@ -469,6 +469,6 @@ export const SOURCE: Readonly<Record<string, unknown>> & {
   },
 }
 
-import type { TrackerManifestHooks } from "@wirecat/cli-core/tracker"
+import type { TrackerManifestHooks } from "@wirecat/cli-core"
 
 export const HOOK_OPTIONS: { hooks?: TrackerManifestHooks } = {}

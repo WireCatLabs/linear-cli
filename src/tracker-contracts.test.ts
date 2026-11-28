@@ -1,11 +1,11 @@
 import { memoryKeyring } from "@wirecat/cli-base"
-import { parseTrackerManifest } from "@wirecat/cli-core/tracker"
+import { parseTrackerManifest } from "@wirecat/cli-core"
 import {
   type TrackerManifestFake,
   trackerManifestFixture,
   trackerManifestWriteContract,
   trackerSourceContract,
-} from "@wirecat/cli-core/tracker/testing"
+} from "@wirecat/cli-core/testing"
 import { afterEach, describe, expect, it } from "vitest"
 import { API } from "./config.js"
 import { definitions } from "./generated/definitions.js"

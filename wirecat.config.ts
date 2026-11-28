@@ -1,4 +1,4 @@
-import { defineCli } from "@wirecat/cli-core/manifest"
+import { defineCli } from "@wirecat/cli-core"
 
 const page = "pageInfo { hasNextPage endCursor }"
 const times = "createdAt updatedAt archivedAt"

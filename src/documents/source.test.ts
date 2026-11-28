@@ -2,10 +2,14 @@ import { mkdtempSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { CliError, isCliError } from "@wirecat/cli-base"
-import { serviceApiCall } from "@wirecat/cli-core/cli"
-import { syncDocuments } from "@wirecat/cli-core/documents"
-import { type DocumentWarning, documentProfile, parseDocumentManifest } from "@wirecat/cli-core/documents/cli"
-import { type DocumentFaultRun, documentSourceContract } from "@wirecat/cli-core/documents/testing"
+import { serviceApiCall } from "@wirecat/cli-core"
+import {
+  type DocumentWarning,
+  documentProfile,
+  parseDocumentManifest,
+  syncDocuments,
+} from "@wirecat/cli-core/documents"
+import { type DocumentFaultRun, documentSourceContract } from "@wirecat/cli-core/testing"
 import { afterEach, describe, expect, it } from "vitest"
 import { API } from "../config.js"
 import { IDENTITY } from "../identity.js"
