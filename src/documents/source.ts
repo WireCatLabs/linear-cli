@@ -1,12 +1,14 @@
 import { CliError } from "@wirecat/cli-base"
-import type { ServiceApiCall } from "@wirecat/cli-core/cli"
-import type { SourceChange, SourceContent, SourceFile } from "@wirecat/cli-core/documents"
+import type { ServiceApiCall } from "@wirecat/cli-core"
 import {
   type DocumentSlots,
   type DocumentWarning,
   documentSourceFromManifest,
   type ManifestDocumentSource,
-} from "@wirecat/cli-core/documents/cli"
+  type SourceChange,
+  type SourceContent,
+  type SourceFile,
+} from "@wirecat/cli-core/documents"
 import { API } from "../config.js"
 import { DOCUMENT_MANIFEST } from "./manifest.js"
 

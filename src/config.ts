@@ -4,8 +4,10 @@ import {
   serviceApiOperations,
   serviceApiPermissions,
   settingsFor,
-} from "@wirecat/cli-core/cli"
-import { TRACKER_WRITE_DEFAULTS, TRACKER_WRITE_EXTRA_KEYS, trackerAlsoChecks } from "@wirecat/cli-core/tracker"
+  TRACKER_WRITE_DEFAULTS,
+  TRACKER_WRITE_EXTRA_KEYS,
+  trackerAlsoChecks,
+} from "@wirecat/cli-core"
 import * as manifest from "./generated/manifest.js"
 import { IDENTITY } from "./identity.js"
 

@@ -1,6 +1,6 @@
 import { Readable } from "node:stream"
+import { TRACKER_WRITE_KEYS } from "@wirecat/cli-core"
 import { neverAnswers, runScopeCases } from "@wirecat/cli-core/testing"
-import { TRACKER_WRITE_KEYS } from "@wirecat/cli-core/tracker"
 import { describe, it } from "vitest"
 import { API } from "./config.js"
 import { definition } from "./program.js"

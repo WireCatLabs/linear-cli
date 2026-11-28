@@ -1,14 +1,17 @@
 import { CliError } from "@wirecat/cli-base"
-import { baseContext, recalledAccount, serviceApiCall, serviceApiWriter } from "@wirecat/cli-core/cli"
-import { openCrmStore } from "@wirecat/cli-core/crm/cli"
-import type { MessageStore } from "@wirecat/cli-core/store"
 import {
   addTrackerCommands,
+  baseContext,
+  type MessageStore,
+  openCrmStore,
+  recalledAccount,
+  serviceApiCall,
+  serviceApiWriter,
   TRACKER_WRITES,
   type TrackerRun,
   trackerSourceFromManifest,
   trackerWriterFromManifest,
-} from "@wirecat/cli-core/tracker"
+} from "@wirecat/cli-core"
 import { Command } from "commander"
 import { API, configuration } from "../config.js"
 import { contextOf, tokenOf } from "../context.js"
@@ -19,9 +22,9 @@ import { linearDocuments } from "./documents.js"
 
 // cli-core seeds linear as a tracker in its registry, so the store gets no provider entry from here.
 const openStore = async (env: NodeJS.ProcessEnv, { readOnly = false } = {}): Promise<MessageStore> => {
-  const { ensureSqlite } = await import("@wirecat/cli-core/sqlite-runtime")
+  const { ensureSqlite } = await import("@wirecat/cli-core/start")
   await ensureSqlite()
-  const { openStore: open, storePath } = await import("@wirecat/cli-core/store")
+  const { openStore: open, storePath } = await import("@wirecat/cli-core")
   return open({
     path: storePath(env),
     env,
