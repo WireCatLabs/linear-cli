@@ -491,5 +491,9 @@
   "api workflow-state-archive": "write",
   "api workflow-state-create": "write",
   "api workflow-states": "read",
-  "api workflow-state-update": "write"
+  "api workflow-state-update": "write",
+  "store info": "read",
+  "store recover": "read",
+  "store recover run": "write",
+  "store migrate": "write"
 }
