@@ -9978,7 +9978,7 @@ linear memories search <document> <query>
 
 **Returns:** memory — ref, id, kind, text, subject, author, model, confidence, and 13 more; every field: linear commands info memories search
 
-**Example:** `linear personal memories search DOC_ID reviews scope:work`, `linear personal memories search DOC_ID "async reviews"`
+**Example:** `linear personal memories search DOC_ID reviews scope:work`, `linear personal memories search DOC_ID 'reviews OR retros -weekly'`
 
 ### `linear memories extract`
 
