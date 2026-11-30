@@ -6,6 +6,7 @@
 # Needs: a Linear personal API key the owner chose for this check (keyring service linear), read access is enough
 # Needs: a workspace with at least one team and one issue the key can read, and a team with cycles turned on
 # Needs: write access and the workspace's audit log (an admin's key): the check makes a project with one document and two issues, and deletes them all
+# Each delete names an id this run recorded. A project or issue an earlier run left is listed by id, never deleted.
 set -euo pipefail
 root=$(cd -- "$(dirname -- "$0")/.." && pwd)
 work=$(mktemp -d)
@@ -37,20 +38,33 @@ printf '%s\n' '{"profiles":{"live":{"permissions":{"api":"allow","linear.delete"
 started=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 name="WireCat live check $(date -u +%Y%m%dT%H%M%SZ)"
 project=""
+document=""
 issues=()
-# A check that fails half way still leaves its project in the trash, never in the workspace: found by its name when
-# the create's answer gave no id.
-cleanup() {
-  if [ -z "$project" ]; then
-    "${cli[@]}" live api projects --filter "{\"name\":{\"eq\":\"$name\"}}" --json >"$work/leftover.json" 2>/dev/null || true
-    project=$(node -e '
-      try {
-        const answer = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"))
-        process.stdout.write(String((answer.items ?? answer.item?.nodes ?? [])[0]?.id ?? ""))
-      } catch {}' "$work/leftover.json")
+# Projects and issues an earlier run left, listed by id for the owner and never deleted.
+for kind in projects issues; do
+  key=name
+  [ "$kind" = issues ] && key=title
+  if "${cli[@]}" live api "$kind" --filter "{\"$key\":{\"startsWith\":\"WireCat live check\"}}" --json \
+    >"$work/leftover-$kind.json" 2>/dev/null; then
+    node -e '
+      const answer = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"))
+      const ids = (answer.items ?? answer.item?.nodes ?? []).map((one) => one.id)
+      if (ids.length) console.log(`left by an earlier run, not deleted (${process.argv[2]}): ${ids.join(" ")}`)' \
+      "$work/leftover-$kind.json" "$kind"
+  else
+    echo "live: could not look for $kind left by an earlier run" >&2
   fi
-  for issue in "${issues[@]}"; do "${cli[@]}" live api issue-delete --id "$issue" --yes --json >/dev/null 2>&1 || true; done
-  [ -z "$project" ] || "${cli[@]}" live api project-delete --id "$project" --yes --json >/dev/null 2>&1 || true
+done
+# A check that fails half way deletes what it made, each by the id its create answered, and nothing else. A create
+# whose answer was lost leaves its project or issue, and the next run lists it.
+cleanup() {
+  for issue in "${issues[@]}"; do
+    "${cli[@]}" live api issue-delete --id "$issue" --yes --json >/dev/null 2>&1 || echo "live: left issue $issue" >&2
+  done
+  [ -z "$document" ] || "${cli[@]}" live api document-delete --id "$document" --yes --json >/dev/null 2>&1 ||
+    echo "live: left document $document" >&2
+  [ -z "$project" ] || "${cli[@]}" live api project-delete --id "$project" --yes --json >/dev/null 2>&1 ||
+    echo "live: left project $project" >&2
   "${cli[@]}" live session end --json >/dev/null 2>&1 || true
   rm -rf "$work"
 }
@@ -106,6 +120,8 @@ document=$(field document item.result.document.id)
 "${cli[@]}" live folders add "$project" --json >/dev/null
 "${cli[@]}" live sync --max-pages 40 --json >"$work/saved.json"
 "${cli[@]}" live api document-delete --id "$document" --yes --json >/dev/null
+trashed_document=$document
+document=""
 "${cli[@]}" live sync --max-pages 40 --json >"$work/trashed.json"
 "${cli[@]}" live documents list --json >"$work/left.json"
 # The document is new, so the documents listing names it too: the audit log is read on its own to show the sync's
@@ -125,7 +141,7 @@ node -e '
   if (!entries.some((one) => one.metadata?.entityId === process.argv[2]))
     throw new Error("the audit log has no documentDeleted entry with the document at metadata.entityId")
   process.stdout.write("trashed document left the copy on a plain sync\n")
-' "$work" "$document"
+' "$work" "$trashed_document"
 # The writes an agent does most after creating an issue: its own create and comment, and the api group's relation,
 # archive and delete, which the agent skill points to.
 "${cli[@]}" live issues create --title "$name A" --team "$team" --project "$project" --json >"$work/issue-a.json"
