@@ -9,10 +9,13 @@ const issueFields =
   "identifier title description url priority dueDate completedAt canceledAt state { id } team { id } " +
   "project { id } cycle { id } assignee { id } creator { id } parent { id } labels { nodes { id } } trashed"
 const commentFields = "body url issue { id } user { id }"
+// Linear's own GitHub links, which src/hooks.ts adds to the issue: cli-core's map has no field for them.
+const issueLinkFields =
+  "branchName attachments { nodes { id url sourceType } } relations { nodes { id type relatedIssue { id } } }"
 
 // Three calls per kind: everything, what changed since the cursor, and every id for the deletion pass, which selects
-// only the id and what marks a row deleted, to keep Linear's complexity points low.
-const kind = (operation: string, fields: string, extra: Record<string, unknown> = {}, ids = "id") => {
+// only the id, to keep Linear's complexity points low.
+const kind = (operation: string, fields: string, extra: Record<string, unknown> = {}) => {
   const selection = `nodes { id ${times} ${fields} } ${page}`
   return {
     list: { operation, variables: { ...all, ...extra }, selection },
@@ -22,7 +25,7 @@ const kind = (operation: string, fields: string, extra: Record<string, unknown> 
       selection,
       since: "iso" as const,
     },
-    ids: { operation, variables: { ...all, ...extra }, selection: `nodes { ${ids} } ${page}` },
+    ids: { operation, variables: { ...all, ...extra }, selection: `nodes { id } ${page}` },
   }
 }
 
@@ -39,6 +42,7 @@ export default defineCli({
   // one member's view would mark another's private issues deleted.
   auth: { preset: "token", verify: { operation: "viewer", id: "id", name: "name" } },
   category: "tracker",
+  hooks: "./src/hooks.ts",
   source: {
     provider: "linear",
     kinds: ["team", "user", "state", "label", "project", "sprint", "issue", "comment"],
@@ -92,7 +96,10 @@ export default defineCli({
       },
       issue: {
         // Trashing an issue leaves its updatedAt, so only the daily id pass sees it: it reads trashed to leave it out.
-        ...kind("issues", issueFields, { first: 50 }, "id trashed"),
+        // A selection takes no arguments, so each nested list counts as 50 rows: labels 55 points, attachments 65,
+        // relations 115, about 245 an issue. 25 a page is about 6,100 of the 10,000 a query may cost.
+        ...kind("issues", `${issueFields} ${issueLinkFields}`, { first: 25 }),
+        ids: { operation: "issues", variables: all, selection: `nodes { id trashed } ${page}` },
         map: {
           externalId: "id",
           key: "identifier",

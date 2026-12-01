@@ -288,16 +288,16 @@ export const SOURCE: Readonly<Record<string, unknown>> & {
       list: {
         operation: "issues",
         variables: {
-          first: 50,
+          first: 25,
           includeArchived: true,
         },
         selection:
-          "nodes { id createdAt updatedAt archivedAt identifier title description url priority dueDate completedAt canceledAt state { id } team { id } project { id } cycle { id } assignee { id } creator { id } parent { id } labels { nodes { id } } trashed } pageInfo { hasNextPage endCursor }",
+          "nodes { id createdAt updatedAt archivedAt identifier title description url priority dueDate completedAt canceledAt state { id } team { id } project { id } cycle { id } assignee { id } creator { id } parent { id } labels { nodes { id } } trashed branchName attachments { nodes { id url sourceType } } relations { nodes { id type relatedIssue { id } } } } pageInfo { hasNextPage endCursor }",
       },
       changes: {
         operation: "issues",
         variables: {
-          first: 50,
+          first: 25,
           includeArchived: true,
           orderBy: "updatedAt",
           filter: {
@@ -307,13 +307,13 @@ export const SOURCE: Readonly<Record<string, unknown>> & {
           },
         },
         selection:
-          "nodes { id createdAt updatedAt archivedAt identifier title description url priority dueDate completedAt canceledAt state { id } team { id } project { id } cycle { id } assignee { id } creator { id } parent { id } labels { nodes { id } } trashed } pageInfo { hasNextPage endCursor }",
+          "nodes { id createdAt updatedAt archivedAt identifier title description url priority dueDate completedAt canceledAt state { id } team { id } project { id } cycle { id } assignee { id } creator { id } parent { id } labels { nodes { id } } trashed branchName attachments { nodes { id url sourceType } } relations { nodes { id type relatedIssue { id } } } } pageInfo { hasNextPage endCursor }",
         since: "iso",
       },
       ids: {
         operation: "issues",
         variables: {
-          first: 50,
+          first: 100,
           includeArchived: true,
         },
         selection: "nodes { id trashed } pageInfo { hasNextPage endCursor }",
@@ -469,6 +469,6 @@ export const SOURCE: Readonly<Record<string, unknown>> & {
   },
 }
 
-import type { TrackerManifestHooks } from "@wirecat/cli-core"
+import { hooks } from "../hooks.js"
 
-export const HOOK_OPTIONS: { hooks?: TrackerManifestHooks } = {}
+export const HOOK_OPTIONS = { hooks }
