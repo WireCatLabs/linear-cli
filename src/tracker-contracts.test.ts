@@ -61,11 +61,11 @@ it("sync through this CLI sends only calls the schema allows, under the account 
 })
 
 // Its own profile: the account another test signed in to stays remembered for this file.
-it("sync before session start says to sign in, and after it --offline sends nothing", async () => {
+it("sync on a profile never signed in names the profiles here and how to sign in; --offline sends nothing", async () => {
   const keyring = memoryKeyring()
   const fake = fakeServiceApi()
   const unsigned = await runCli(["work", "sync", "--json"], { keyring, service: fake })
-  expect(unsigned.json()).toMatchObject({ error: { code: "authentication_error" } })
+  expect(unsigned.json()).toMatchObject({ error: { code: "not_found", reason: "profile.unknown" } })
   expect(unsigned.err).toContain("session start")
   await runCli(["work", "session", "start", "--json"], { keyring, service: fake, stdin: FAKE_API_TOKEN })
   const sent = fake.calls.length
