@@ -42,7 +42,7 @@ const accountOf = (command: Command) => {
     throw new CliError(
       "authentication_error",
       `${profile} is not signed in; run ${IDENTITY.command} ${profile} session start`,
-      { reason: "auth.missing" },
+      { reason: "session.missing" },
     )
   return account
 }
