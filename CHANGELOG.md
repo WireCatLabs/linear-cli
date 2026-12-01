@@ -21,6 +21,9 @@ Notable changes to `@wirecat/linear-cli`. One section per version, newest first.
   list` mark the text of an issue's links untrusted, since a pull request's title is anyone's text. An issue key such
   as `ENG-214` in a message, a note or a document now links to the synced issue with that key. The first command
   after the upgrade moves the local store to version 85 once; older builds still open it.
+- **A mistyped profile is named as one.** A tracker command on a profile this computer has never seen answered
+  "not signed in" with an unregistered reason. It now answers `not_found` with `profile.unknown` and the profiles
+  here, and keeps the sign-in hint for a profile that is new on purpose, as every other WireCat CLI does.
 
 ### Security
 
