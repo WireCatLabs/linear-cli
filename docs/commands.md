@@ -10156,7 +10156,7 @@ linear sync [options]
 | `--max-pages <pages>` | at most this many requests for the issues in this run, and as many for the documents. |
 | `--embed` | also index new issues, projects and comments and the documents' pending text for meaning search, with a model already downloaded. |
 
-**Returns:** tracker documents sync — provider, account, state, complete, synced, gaps, progress, deletions, and 5 more; every field: linear commands info sync
+**Returns:** tracker documents sync — provider, account, state, complete, synced, gaps, progress, deletions, and 6 more; every field: linear commands info sync
 
 **Example:** `linear work sync`, `linear work sync --rescan`
 

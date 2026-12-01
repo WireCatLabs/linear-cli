@@ -2,6 +2,31 @@
 
 Notable changes to `@wirecat/linear-cli`. One section per version, newest first.
 
+## 0.8.3 — 01.12.2026
+
+### Added
+
+- **An issue keeps Linear's own GitHub links.** A sync stores each issue's branch name, its attachments (the pull
+  requests, issues and commits Linear's GitHub integration linked, by URL and source) and its relations to other
+  issues (blocks, duplicate, related, similar), and `issues show` answers them, so a GitHub CLI can join Linear issues
+  to pull requests. Issues are read 25 a page instead of 50 to stay within Linear's complexity limit
+  ([DESIGN.md](docs/dev/DESIGN.md#further-answers)).
+
+### Fixed
+
+- **Built on @wirecat/cli-core 3.8.10** (was 3.6.3) and **@wirecat/cli-base 3.1.7** (was 3.1.4). The `tracker:` ref
+  that `search all` and `issues search` print now opens the issue in `issues show`, `issues assign`, `issues update`
+  and `issues comments create`; before, they answered that the copy had no such issue. `search all` also puts a newer
+  record that may correct a hit under it, and puts a named person's private chat on top. `issues show` and `issues
+  list` mark the text of an issue's links untrusted, since a pull request's title is anyone's text. An issue key such
+  as `ENG-214` in a message, a note or a document now links to the synced issue with that key. The first command
+  after the upgrade moves the local store to version 85 once; older builds still open it.
+
+### Security
+
+- **cross-spawn 7.1.0** through cli-base 3.1.7 (GHSA-ghv9-86vm-4v8m, critical on Windows), so the published package
+  passes `npm audit` again.
+
 ## 0.8.2 — 30.11.2026
 
 ### Added
