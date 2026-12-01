@@ -1,6 +1,6 @@
 {
   "name": "@wirecat/linear-cli",
-  "version": "0.8.2",
+  "version": "0.8.3",
   "description": "Linear issues and projects in your local WireCat store",
   "license": "Apache-2.0",
   "author": "Viacheslav Ptsarev",
@@ -62,8 +62,8 @@
     "source:check": "node --experimental-strip-types scripts/source-check.ts"
   },
   "dependencies": {
-    "@wirecat/cli-base": "3.1.5",
-    "@wirecat/cli-core": "3.8.2",
+    "@wirecat/cli-base": "3.1.7",
+    "@wirecat/cli-core": "3.8.10",
     "commander": "15.0.0",
     "valibot": "1.5.0"
   },
