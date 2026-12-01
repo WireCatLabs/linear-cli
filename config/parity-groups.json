@@ -4,5 +4,11 @@
     "members": ["linear", "tg", "max", "wcat", "drive", "zm", "wa"],
     "covers": ["commands", "upgrade"],
     "differences": []
+  },
+  {
+    "name": "tracker",
+    "members": ["linear", "gthb"],
+    "covers": ["issues", "sync", "search", "store"],
+    "differences": []
   }
 ]

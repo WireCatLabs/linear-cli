@@ -21,6 +21,7 @@ Delete this section once every step is done (WC-DOC-3).
 ## Answers
 
 - **Category:** issue tracker (issues, projects, teams)
+- **Kinds:** tracker, documents
 - **Content languages:** en
 - **Sign-in:** an API token or key
 - **The API:** official API documentation only
@@ -56,5 +57,31 @@ Languages: en.
     in scope.
   - One `sync` copies both: cli-core's `documentLibrary` gives the documents commands without their own `sync`, and the
     tracker's `sync` runs theirs as its second part, refused if the documents' account is not the tracker's.
+
+- **An issue keeps Linear's own GitHub links (G12 of the github-cli plan, 2026-12-01),** so gthb can join Linear
+  issues to pull requests. cli-core's tracker domain has no field for them and its manifest map refuses one it does
+  not know, so `src/hooks.ts` reads them from the issue row and adds them to the record, which the store keeps in
+  `tracker_items.data` beside cli-core's fields. `issues show`, `issues list` and search answer them in snake case:
+  - `branchName`: the git branch name Linear gives the issue.
+  - `attachments`: each `{ id, url, source_type }`. `source_type` is Linear's name for where the link came from,
+    `null` for a plain URL. The URL names the repository and the pull request, issue or commit.
+  - `relations`: each `{ id, type, issue }`, the issue's own relations (`type` `blocks`, `duplicate`, `related` or
+    `similar`) to the related issue's id. The inverse (blocked by) is the other issue's own relation, so it is left
+    out: when both issues are in the copy, both sides are there.
+  - An attachment's title and Linear's `metadata` are left out on purpose. cli-core marks a fixed list of an issue's
+    fields `untrusted` (title, description, state and label names), so a pull request's title or another
+    integration's metadata would reach an agent unmarked, and every list row would carry them. They can come once
+    cli-core gives the tracker domain fields for links and marks them.
+  - A read that leaves a field out keeps the stored one; an empty list replaces it, so a link removed in Linear
+    leaves the copy at the issue's next sync.
+  - Cost: a GraphQL selection here takes no arguments, so each nested list counts as 50 rows of Linear's complexity
+    points. An issue now costs about 245 points, so a page is 25 issues (about 6,100 of the 10,000 a query may
+    cost). The id pass selects only `id trashed`, so it now reads 100 a page, not 50. An issue with more than 50
+    attachments or relations silently keeps the first 50: `pageInfo` of the nested lists is not read.
+  - Not checked live: whether Linear moves an issue's `updatedAt` when a link is added. If it does not, a new pull
+    request link reaches the copy at the issue's next change or a `sync --rescan`.
+  - cli-core gaps, for a later cli-core change: tracker domain fields for branch, links and relations, marked
+    untrusted where they hold text; and an index on link URLs, so a pull request finds its issue without a scan of
+    `tracker_items`.
 
 ## Open questions for the owner

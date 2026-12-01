@@ -10195,7 +10195,7 @@ linear issues show <issue>
 
 | Argument | | What it is |
 |---|---|---|
-| `issue` | required | the issue's key (ENG-12) or id. |
+| `issue` | required | the issue's key (ENG-12), id or tracker: ref. |
 
 **Returns:** tracker issue detail — kind, external_id, deleted; every field: linear commands info issues show
 
@@ -10234,7 +10234,7 @@ linear issues assign <issue> [options]
 
 | Argument | | What it is |
 |---|---|---|
-| `issue` | required | the issue's key (ENG-12) or id. |
+| `issue` | required | the issue's key (ENG-12), id or tracker: ref. |
 
 | Option | What it does |
 |---|---|
@@ -10282,7 +10282,7 @@ linear issues update <issue> [options]
 
 | Argument | | What it is |
 |---|---|---|
-| `issue` | required | the issue's key (ENG-12) or id. |
+| `issue` | required | the issue's key (ENG-12), id or tracker: ref. |
 
 | Option | What it does |
 |---|---|
@@ -10316,7 +10316,7 @@ linear issues comments create <issue> [options]
 
 | Argument | | What it is |
 |---|---|---|
-| `issue` | required | the issue's key (ENG-12) or id. |
+| `issue` | required | the issue's key (ENG-12), id or tracker: ref. |
 
 | Option | What it does |
 |---|---|
