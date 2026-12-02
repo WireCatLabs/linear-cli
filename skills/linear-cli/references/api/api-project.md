@@ -2,6 +2,21 @@
 
 # Linear API: project
 
+## Contents
+
+- `project`
+- `project-add-label`
+- `project-archive`
+- `project-create`
+- `project-delete`
+- `project-external-sync-disable`
+- `project-filter-suggestion`
+- `project-remove-label`
+- `project-unarchive`
+- `project-update`
+- `projects`
+- `search-projects`
+
 ## `linear api project [options]`
 
 - What: Returns a project you can access by UUID, URL slug, or human-readable project identifier. Archived projects can also be retrieved.

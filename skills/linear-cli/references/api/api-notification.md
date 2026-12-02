@@ -2,6 +2,22 @@
 
 # Linear API: notification
 
+## Contents
+
+- `inbox-notification-update`
+- `inbox-notifications`
+- `notification`
+- `notification-archive`
+- `notification-archive-all`
+- `notification-category-channel-subscription-update`
+- `notification-mark-read-all`
+- `notification-mark-unread-all`
+- `notification-snooze-all`
+- `notification-unarchive`
+- `notification-unsnooze-all`
+- `notification-update`
+- `notifications`
+
 ## `linear api inbox-notification-update [options]`
 
 - What: Changes read or snooze state for the authenticated user’s group of related inbox notifications. Supply a notification UUID from the group and at least one state change. The response includes the requested notification and all notifications changed.

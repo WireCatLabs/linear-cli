@@ -2,6 +2,17 @@
 
 # Linear API: organization-invite
 
+## Contents
+
+- `organization-invite`
+- `organization-invite-create`
+- `organization-invite-delete`
+- `organization-invite-details`
+- `organization-invite-update`
+- `organization-invites`
+- `resend-organization-invite`
+- `resend-organization-invite-by-email`
+
 ## `linear api organization-invite [options]`
 
 - What: Fetches a specific workspace invite by its ID.

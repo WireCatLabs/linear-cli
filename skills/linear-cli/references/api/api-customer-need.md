@@ -2,6 +2,17 @@
 
 # Linear API: customer-need
 
+## Contents
+
+- `customer-need`
+- `customer-need-archive`
+- `customer-need-create`
+- `customer-need-create-from-attachment`
+- `customer-need-delete`
+- `customer-need-unarchive`
+- `customer-need-update`
+- `customer-needs`
+
 ## `linear api customer-need [options]`
 
 - What: Retrieves a single customer need by ID or hash.

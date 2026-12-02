@@ -2,6 +2,17 @@
 
 # Linear API: release-pipeline
 
+## Contents
+
+- `release-pipeline`
+- `release-pipeline-archive`
+- `release-pipeline-by-access-key`
+- `release-pipeline-create`
+- `release-pipeline-delete`
+- `release-pipeline-unarchive`
+- `release-pipeline-update`
+- `release-pipelines`
+
 ## `linear api release-pipeline [options]`
 
 - What: Fetch a single release pipeline by its UUID or slug identifier.

@@ -2,6 +2,17 @@
 
 # Linear API: document
 
+## Contents
+
+- `document`
+- `document-create`
+- `document-delete`
+- `document-unarchive`
+- `document-update`
+- `document-update-workspace-access`
+- `documents`
+- `search-documents`
+
 ## `linear api document [options]`
 
 - What: Finds a document by UUID or the short identifier used in its URL. Archived documents can also be returned if you still have access.
