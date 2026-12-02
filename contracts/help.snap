@@ -3,26 +3,36 @@ linear — Linear issues, projects and comments, copied into the local store for
 Usage: linear <profile> <command> [options]
 Account commands start with your profile, a name you choose; none is ever assumed.
 
-Works with:
-  tg                      Telegram in the same local store: search, review and tasks offline
-  max                     MAX in the same local store: search, review and tasks offline
-  wa                      WhatsApp in the same local store: search, review and tasks offline
-  zm                      Zoom meetings: transcripts and summaries, searchable with your other WireCat data
-  drive                   Google Drive and Docs as local text, searchable with your other WireCat data
-  gcal                    Google Calendar events, searchable with your other WireCat data
-  wcat context <person>   one person across messengers, mail, notes and meetings
-  files                   notes folders, Obsidian vaults, PDF and Word files, searchable with your other WireCat data
-  mail                    IMAP mail in the same local store: search your mailbox offline, next to your other WireCat data
-  b24                     Bitrix24 CRM: deals, leads and pipelines, searchable with your other WireCat data
-  amo                     amoCRM and Kommo: deals, contacts and companies, searchable with your other WireCat data
-  attio                   Attio CRM: deals, people and companies, searchable with your other WireCat data
-  pbx                     Asterisk PBX calls and recordings, searchable with your other WireCat data
-  notion                  Notion pages and databases as local text, searchable with your other WireCat data
-  ydisk                   Yandex Disk folders as local text, searchable with your other WireCat data
-  wordpress               WordPress posts and pages, searchable with your other WireCat data
-  hubspot                 HubSpot CRM: deals, contacts, companies and pipelines, searchable with your other WireCat data
+What you can do:
+  sync                       copy what changed in Linear; your open issues become your tasks
+  issues search <words>      issues, projects and comments by words, offline
+  issues list assignee:none  narrow by team, project, state, label or sprint
+  issues show ENG-12         one issue with its state, assignee and comments
+  issues update ENG-12       change its state, assignee, labels or text in Linear
+  issues comments create     comment on an issue
+  folders add linear:all     copy project documents too, searchable with wcat
 
-Next:         linear session list  your profiles and their logged-in accounts
-              linear commands      every command, by section
-              linear help options  output, offline, timeouts, dry run
-For agents:   linear skill show    rules and the discovery loop
+Works with:
+  tg                         Telegram in the same local store: search, review and tasks offline
+  max                        MAX in the same local store: search, review and tasks offline
+  wa                         WhatsApp in the same local store: search, review and tasks offline
+  zm                         Zoom meetings: transcripts and summaries, searchable with your other WireCat data
+  drive                      Google Drive and Docs as local text, searchable with your other WireCat data
+  gcal                       Google Calendar events, searchable with your other WireCat data
+  wcat context <person>      one person across messengers, mail, notes and meetings
+  files                      notes folders, Obsidian vaults, PDF and Word files, searchable with your other WireCat data
+  mail                       IMAP mail in the same local store: search your mailbox offline, next to your other WireCat data
+  b24                        Bitrix24 CRM: deals, leads and pipelines, searchable with your other WireCat data
+  amo                        amoCRM and Kommo: deals, contacts and companies, searchable with your other WireCat data
+  attio                      Attio CRM: deals, people and companies, searchable with your other WireCat data
+  pbx                        Asterisk PBX calls and recordings, searchable with your other WireCat data
+  notion                     Notion pages and databases as local text, searchable with your other WireCat data
+  ydisk                      Yandex Disk folders as local text, searchable with your other WireCat data
+  wordpress                  WordPress posts and pages, searchable with your other WireCat data
+  hubspot                    HubSpot CRM: deals, contacts, companies and pipelines, searchable with your other WireCat data
+
+Start here:   linear personal session start  (any profile name works)
+              linear session list            your profiles and their logged-in accounts
+Next:         linear commands                every command, by section
+              linear help options            output, offline, timeouts, dry run
+For agents:   linear skill show              rules and the discovery loop
