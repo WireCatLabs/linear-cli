@@ -4,9 +4,12 @@
 
 Every operation of the Linear API this CLI offers is a command of its own. Read only the group
 you need: `linear skill show api-<group>` prints it, as does the file `api/api-<group>.md` beside
-this one. Each command lists its usage and flags as `--help` prints them.
+this one. Each command lists its usage and flags as `--help` prints them. A large group is cut into parts,
+runs of its commands in name order: read the part whose range holds the command.
 
 Effects: `read` changes nothing; `write` changes the service; `destructive` deletes or overwrites there.
+
+## Groups
 
 | Group | Read with | Commands | read | write | destructive |
 |---|---|---|---|---|---|
@@ -14,7 +17,8 @@ Effects: `read` changes nothing; `write` changes the service; `destructive` dele
 | agent-session | `linear skill show api-agent-session` | 6 | 2 | 4 | 0 |
 | agent-skill | `linear skill show api-agent-skill` | 5 | 2 | 2 | 1 |
 | application | `linear skill show api-application` | 1 | 1 | 0 | 0 |
-| attachment | `linear skill show api-attachment` | 20 | 5 | 14 | 1 |
+| attachment, part 1 of 2: `attachment` to `attachment-link-jira-issue` | `linear skill show api-attachment-1` | 11 | 2 | 8 | 1 |
+| attachment, part 2 of 2: `attachment-link-salesforce` to `attachments-for-url` | `linear skill show api-attachment-2` | 9 | 3 | 6 | 0 |
 | audit-entry | `linear skill show api-audit-entry` | 2 | 2 | 0 | 0 |
 | comment | `linear skill show api-comment` | 7 | 2 | 4 | 1 |
 | custom-view | `linear skill show api-custom-view` | 6 | 3 | 2 | 1 |
@@ -37,10 +41,15 @@ Effects: `read` changes nothing; `write` changes the service; `destructive` dele
 | initiative-relation | `linear skill show api-initiative-relation` | 5 | 2 | 2 | 1 |
 | initiative-to-project | `linear skill show api-initiative-to-project` | 5 | 2 | 2 | 1 |
 | initiative-update | `linear skill show api-initiative-update` | 6 | 1 | 4 | 1 |
-| integration | `linear skill show api-integration` | 46 | 4 | 39 | 3 |
+| integration, part 1 of 4: `airbyte-integration-connect` to `integration-github-import-refresh` | `linear skill show api-integration-1` | 15 | 2 | 11 | 2 |
+| integration, part 2 of 4: `integration-github-remove-code-access` to `integration-microsoft-personal-connect` | `linear skill show api-integration-2` | 15 | 1 | 13 | 1 |
+| integration, part 3 of 4: `integration-microsoft-teams` to `integration-slack-post` | `linear skill show api-integration-3` | 13 | 0 | 13 | 0 |
+| integration, part 4 of 4: `integration-slack-project-post` to `integrations` | `linear skill show api-integration-4` | 3 | 1 | 2 | 0 |
 | integration-template | `linear skill show api-integration-template` | 4 | 2 | 1 | 1 |
 | integrations-settings | `linear skill show api-integrations-settings` | 3 | 1 | 2 | 0 |
-| issue | `linear skill show api-issue` | 25 | 10 | 13 | 2 |
+| issue, part 1 of 3: `issue` to `issue-repository-suggestions` | `linear skill show api-issue-1` | 14 | 5 | 7 | 2 |
+| issue, part 2 of 3: `issue-search` to `issues` | `linear skill show api-issue-2` | 10 | 4 | 6 | 0 |
+| issue, part 3 of 3: `search-issues` to `search-issues` | `linear skill show api-issue-3` | 1 | 1 | 0 | 0 |
 | issue-import | `linear skill show api-issue-import` | 11 | 3 | 7 | 1 |
 | issue-label | `linear skill show api-issue-label` | 7 | 2 | 4 | 1 |
 | issue-relation | `linear skill show api-issue-relation` | 5 | 2 | 2 | 1 |
@@ -75,7 +84,8 @@ Effects: `read` changes nothing; `write` changes the service; `destructive` dele
 | time-schedule | `linear skill show api-time-schedule` | 7 | 2 | 4 | 1 |
 | triage-responsibility | `linear skill show api-triage-responsibility` | 5 | 2 | 2 | 1 |
 | usage-alert | `linear skill show api-usage-alert` | 2 | 2 | 0 | 0 |
-| user | `linear skill show api-user` | 19 | 5 | 14 | 0 |
+| user, part 1 of 2: `available-users` to `user-view-preferences` | `linear skill show api-user-1` | 18 | 4 | 14 | 0 |
+| user, part 2 of 2: `users` to `users` | `linear skill show api-user-2` | 1 | 1 | 0 | 0 |
 | user-settings | `linear skill show api-user-settings` | 3 | 1 | 2 | 0 |
 | view-preferences | `linear skill show api-view-preferences` | 3 | 0 | 2 | 1 |
 | webhook | `linear skill show api-webhook` | 6 | 2 | 3 | 1 |

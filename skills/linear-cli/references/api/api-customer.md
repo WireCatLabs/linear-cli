@@ -2,6 +2,17 @@
 
 # Linear API: customer
 
+## Contents
+
+- `customer`
+- `customer-create`
+- `customer-delete`
+- `customer-merge`
+- `customer-unsync`
+- `customer-update`
+- `customer-upsert`
+- `customers`
+
 ## `linear api customer [options]`
 
 - What: Retrieves a single customer by ID or slug.

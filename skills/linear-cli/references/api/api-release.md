@@ -2,6 +2,25 @@
 
 # Linear API: release
 
+## Contents
+
+- `latest-release-by-access-key`
+- `recent-releases-by-access-key`
+- `release`
+- `release-archive`
+- `release-complete`
+- `release-complete-by-access-key`
+- `release-create`
+- `release-delete`
+- `release-search`
+- `release-sync`
+- `release-sync-by-access-key`
+- `release-unarchive`
+- `release-update`
+- `release-update-by-pipeline`
+- `release-update-by-pipeline-by-access-key`
+- `releases`
+
 ## `linear api latest-release-by-access-key`
 
 - What: Returns the most recently completed or updated release for the pipeline associated with the access key.

@@ -2,6 +2,20 @@
 
 # Linear API: issue-import
 
+## Contents
+
+- `issue-import-check-csv`
+- `issue-import-check-sync`
+- `issue-import-create-asana`
+- `issue-import-create-clubhouse`
+- `issue-import-create-csvjira`
+- `issue-import-create-github`
+- `issue-import-create-jira`
+- `issue-import-delete`
+- `issue-import-jql-check`
+- `issue-import-process`
+- `issue-import-update`
+
 ## `linear api issue-import-check-csv [options]`
 
 - What: Validate a Jira CSV uploaded to the workspace. Invalid files return an error.

@@ -2,6 +2,22 @@
 
 # Linear API: mutation
 
+## Contents
+
+- `contact-create`
+- `create-csv-export-report`
+- `email-unsubscribe`
+- `file-upload`
+- `file-upload-dangerously-delete`
+- `image-upload-from-url`
+- `import-file-upload`
+- `logout`
+- `logout-all-sessions`
+- `logout-other-sessions`
+- `logout-session`
+- `refresh-google-sheets-data`
+- `track-anonymous-event`
+
 ## `linear api contact-create [options]`
 
 - What: Submits a message to Linear support on behalf of the authenticated user. Delivery happens after the request succeeds.

@@ -9774,7 +9774,7 @@ linear notes add <document> <text> [options]
 |---|---|
 | `--title <title>` | a title for the note. |
 
-**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 15 more; every field: linear commands info notes add
+**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 18 more; every field: linear commands info notes add
 
 **Next usually:** `linear notes show <document> <note>`, `linear notes edit <document> <note> <text>`, `linear notes remove <document> <note>`
 
@@ -9798,7 +9798,7 @@ linear notes list <document> [query] [options]
 | `--limit <n>` | how many notes to return. Default: `50`. |
 | `--page <n>` | which page to return. Default: `1`. |
 
-**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 15 more; every field: linear commands info notes list
+**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 18 more; every field: linear commands info notes list
 
 **Next usually:** `linear notes show <document> <note>`, `linear notes edit <document> <note> <text>`, `linear notes remove <document> <note>`
 
@@ -9817,7 +9817,7 @@ linear notes show <document> <note>
 | `document` | required | Linear file or folder id or URL in the local catalog, or a document:<n> ref. |
 | `note` | required | note:<id> reference, as notes list prints it. |
 
-**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 15 more; every field: linear commands info notes show
+**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 18 more; every field: linear commands info notes show
 
 **Next usually:** `linear notes edit <document> <note> <text>`, `linear notes remove <document> <note>`
 
@@ -9843,7 +9843,7 @@ linear notes edit <document> <note> <text> [options]
 |---|---|
 | `--revision <n>` | revision from notes show; a newer note is not overwritten. |
 
-**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 15 more; every field: linear commands info notes edit
+**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 18 more; every field: linear commands info notes edit
 
 **Next usually:** `linear notes show <document> <note>`, `linear notes remove <document> <note>`
 
@@ -9910,7 +9910,7 @@ linear memories list <document> [query] [options]
 |---|---|
 | `--limit <n>` | how many memories to return. Default: `50`. |
 
-**Returns:** memory — ref, id, kind, text, subject, author, model, confidence, and 13 more; every field: linear commands info memories list
+**Returns:** memory — ref, id, kind, text, subject, author, model, confidence, and 16 more; every field: linear commands info memories list
 
 **Example:** `linear personal memories list DOC_ID scope:work`, `linear personal memories list DOC_ID kind:preference status:confirmed`
 
@@ -9976,7 +9976,7 @@ linear memories search <document> <query>
 | `document` | required | Linear file or folder id or URL in the local catalog, or a document:<n> ref. |
 | `query` | required | words to look for, and scope:personal or scope:work — the fields are below. |
 
-**Returns:** memory — ref, id, kind, text, subject, author, model, confidence, and 13 more; every field: linear commands info memories search
+**Returns:** memory — ref, id, kind, text, subject, author, model, confidence, and 16 more; every field: linear commands info memories search
 
 **Example:** `linear personal memories search DOC_ID reviews scope:work`, `linear personal memories search DOC_ID 'reviews OR retros -weekly'`
 
@@ -10047,7 +10047,7 @@ linear facts list <document> [query] [options]
 |---|---|
 | `--limit <n>` | how many facts to return. Default: `50`. |
 
-**Returns:** fact — ref, id, kind, text, status, project, subject, occurred_at, and 14 more; every field: linear commands info facts list
+**Returns:** fact — ref, id, kind, text, status, project, subject, occurred_at, and 17 more; every field: linear commands info facts list
 
 **Example:** `linear personal facts list DOC_ID status:proposed`, `linear personal facts list DOC_ID kind:decision`
 
@@ -10535,7 +10535,7 @@ linear skill show [name] [options]
 
 | Argument | | What it is |
 |---|---|---|
-| `name` | optional | a part of this skill, or a skill shipped for a task: api-workflow-state, api-webhook, api-view-preferences, api-user, api-user-settings, api-usage-alert, api-triage-responsibility, api-time-schedule, api-template, api-team, api-team-membership, api-sla-configuration, api-roadmap, api-roadmap-to-project, api-release, api-release-stage, api-release-pipeline, api-release-note, api-reaction, api-query, api-push-subscription, api-project, api-project-update, api-project-status, api-project-relation, api-project-milestone, api-project-label, api-organization, api-organization-invite, api-organization-domain, api-oauth-application, api-notification, api-notification-subscription, api-mutation, api-jira-project, api-issue, api-issue-to-release, api-issue-relation, api-issue-label, api-issue-import, api-integrations-settings, api-integration, api-integration-template, api-initiative, api-initiative-update, api-initiative-to-project, api-initiative-relation, api-initiative-label, api-git-automation-target-branch, api-git-automation-state, api-favorite, api-external-user, api-entity-external-link, api-emoji, api-email-intake-address, api-document, api-document-content-history, api-cycle, api-customer, api-customer-tier, api-customer-status, api-customer-need, api-custom-view, api-comment, api-audit-entry, api-attachment, api-application, api-agent-skill, api-agent-session, api-agent-activity, api. |
+| `name` | optional | a part of this skill, or a skill shipped for a task: api-workflow-state, api-webhook, api-view-preferences, api-user-settings, api-user-2, api-user-1, api-usage-alert, api-triage-responsibility, api-time-schedule, api-template, api-team, api-team-membership, api-sla-configuration, api-roadmap, api-roadmap-to-project, api-release, api-release-stage, api-release-pipeline, api-release-note, api-reaction, api-query, api-push-subscription, api-project, api-project-update, api-project-status, api-project-relation, api-project-milestone, api-project-label, api-organization, api-organization-invite, api-organization-domain, api-oauth-application, api-notification, api-notification-subscription, api-mutation, api-jira-project, api-issue-to-release, api-issue-relation, api-issue-label, api-issue-import, api-issue-3, api-issue-2, api-issue-1, api-integrations-settings, api-integration-template, api-integration-4, api-integration-3, api-integration-2, api-integration-1, api-initiative, api-initiative-update, api-initiative-to-project, api-initiative-relation, api-initiative-label, api-git-automation-target-branch, api-git-automation-state, api-favorite, api-external-user, api-entity-external-link, api-emoji, api-email-intake-address, api-document, api-document-content-history, api-cycle, api-customer, api-customer-tier, api-customer-status, api-customer-need, api-custom-view, api-comment, api-audit-entry, api-attachment-2, api-attachment-1, api-application, api-agent-skill, api-agent-session, api-agent-activity, api. |
 
 | Option | What it does |
 |---|---|
@@ -10832,7 +10832,7 @@ linear runs list [query] [options]
 | `--limit <n>` | how many to show. |
 | `--page <n>` | which page, starting at 1. |
 
-**Returns:** run — run_id, command, started_at, status, cli_version, profile, completed_at, requests, and 23 more; every field: linear commands info runs list
+**Returns:** run — run_id, command, started_at, status, cli_version, profile, started_at_local, completed_at, and 25 more; every field: linear commands info runs list
 
 **Example:** `linear personal runs list --limit 10`
 
@@ -10852,7 +10852,7 @@ linear runs show <run-id> [options]
 |---|---|
 | `--problems` | only failed responses, warnings and crashes. |
 
-**Returns:** run details — run_id, command, started_at, status, cli_version, directory, event_count, events, and 22 more; every field: linear commands info runs show
+**Returns:** run details — run_id, command, started_at, status, cli_version, directory, event_count, events, and 24 more; every field: linear commands info runs show
 
 **Example:** `linear personal runs show run-101`
 

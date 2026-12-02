@@ -2,6 +2,19 @@
 
 # Linear API: initiative
 
+## Contents
+
+- `initiative`
+- `initiative-add-label`
+- `initiative-archive`
+- `initiative-create`
+- `initiative-delete`
+- `initiative-filter-suggestion`
+- `initiative-remove-label`
+- `initiative-unarchive`
+- `initiative-update`
+- `initiatives`
+
 ## `linear api initiative [options]`
 
 - What: Returns an initiative you can access by UUID, URL slug, or human-readable initiative identifier. Archived initiatives can also be retrieved.
