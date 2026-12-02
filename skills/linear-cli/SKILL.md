@@ -1,6 +1,10 @@
 ---
 name: linear-cli
-description: Read and change the owner's Linear with linear, the WireCat CLI - a local copy of issues, projects, sprints, comments and project documents that works offline, and issue writes that go to Linear. Use when a task reads, searches, creates or changes Linear issues.
+description: >-
+  The owner's Linear through linear, the WireCat CLI: sync issues, projects, sprints, comments and documents, list
+  issues by state or assignee, and create, change or comment on issues. To find or read what an issue or comment says
+  (even when the question names Linear), start with `wcat search all`; linear's own search and reads are the fallback
+  when wcat is not installed.
 metadata:
   openclaw:
     requires:
@@ -27,7 +31,7 @@ run the command without one and ask the owner which of the listed profiles to us
 ## Typical flow
 
 1. Bring the copy up to date: `linear <profile> sync --json`. Run it again until `complete` is true; read `gaps`.
-2. Find: `wcat search all '<a few words>'`. Without wcat: `linear <profile> issues search <key words> --json`
+2. Find: `wcat search all '<a few words>' --compact`. Without wcat: `linear <profile> issues search <key words> --json`
    (issues, projects, comments) and `linear <profile> search <words> --json` (project documents).
 3. Narrow: `linear <profile> issues list type:started assignee:none --json`. Fields take a name or the id
    `labels list`, `users list`, `states list`, `teams list` or `projects list` show.
