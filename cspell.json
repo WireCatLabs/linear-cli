@@ -4,6 +4,7 @@
   "ignorePaths": ["docs/commands.md", "docs/dev/**", "skills/*/references/api.md", "skills/*/references/api/**"],
   "words": [
     "linear",
+    "wcat",
     "gifsicle",
     "Petstore",
     "typechecks",

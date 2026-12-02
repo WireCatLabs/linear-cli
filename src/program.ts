@@ -7,6 +7,7 @@ import {
   commandsCommand,
   configCommand,
   createProgram as createSharedProgram,
+  type FirstScreen,
   outputFor,
   ProfileTokenStore,
   type ProgramDefinition,
@@ -48,8 +49,22 @@ const mcpCommand = () =>
     signedIn: (profile, env, keyring) => new ProfileTokenStore({ app: IDENTITY, env, keyring }).signedIn(profile),
   })
 
+const FIRST_SCREEN: FirstScreen = {
+  can: [
+    { command: "sync", does: "copy what changed in Linear; your open issues become your tasks" },
+    { command: "issues search <words>", does: "issues, projects and comments by words, offline" },
+    { command: "issues list assignee:none", does: "narrow by team, project, state, label or sprint" },
+    { command: "issues show ENG-12", does: "one issue with its state, assignee and comments" },
+    { command: "issues update ENG-12", does: "change its state, assignee, labels or text in Linear" },
+    { command: "issues comments create", does: "comment on an issue" },
+    { command: "folders add linear:all", does: "copy project documents too, searchable with wcat" },
+  ],
+  start: "linear personal session start",
+}
+
 export const definition = (): ProgramDefinition => ({
   app: IDENTITY,
+  firstScreen: FIRST_SCREEN,
   // The daily "a newer version exists" line after a command that succeeded; <PREFIX>_NO_UPDATE_CHECK turns it off.
   update,
   // The whole object: cli-core refuses a command by its key only when it gets the permission table too.
