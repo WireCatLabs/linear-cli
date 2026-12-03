@@ -21,7 +21,7 @@ import {
 import type { Command } from "commander"
 import { apiCommand } from "./commands/api.js"
 import { sessionCommand } from "./commands/session.js"
-import { trackerCommands } from "./commands/tracker.js"
+import { REFERENCES, trackerCommands } from "./commands/tracker.js"
 import { configuration } from "./config.js"
 import { IDENTITY, PACKAGE, SERVICE, SKILL } from "./identity.js"
 
@@ -55,6 +55,7 @@ const FIRST_SCREEN: FirstScreen = {
     { command: "issues search <words>", does: "issues, projects and comments by words, offline" },
     { command: "issues list assignee:none", does: "narrow by team, project, state, label or sprint" },
     { command: "issues show ENG-12", does: "one issue with its state, assignee and comments" },
+    { command: 'issues create --title "Fix it"', does: "make an issue: assignee, project, milestone, due day" },
     { command: "issues update ENG-12", does: "change its state, assignee, labels or text in Linear" },
     { command: "issues comments create", does: "comment on an issue" },
     { command: "folders add linear:all", does: "copy project documents too, searchable with wcat" },
@@ -72,7 +73,7 @@ export const definition = (): ProgramDefinition => ({
   commands: () => [
     commandsCommand(IDENTITY),
     sessionCommand(),
-    apiCommand(),
+    apiCommand(REFERENCES),
     ...trackerCommands(),
     appDoctorCommand(IDENTITY, configuration, { packageName: PACKAGE }),
     skillCommand(IDENTITY, SKILL),

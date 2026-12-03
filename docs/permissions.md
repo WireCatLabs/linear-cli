@@ -43,7 +43,7 @@ run it yourself in a terminal.
 
 | Key | Built-in level | Why |
 |---|---|---|
-| `issues.assign-others` | `deny` | Giving an issue to anyone but you waits until you allow it. |
+| `issues.assign-others` | `deny` | Giving an issue to anyone but you waits until you allow it, also through `api`. |
 | `api.<operation>` that deletes or archives, such as `api.issue-delete` | `ask` | It also checks `linear.delete`. |
 | `linear.delete` | `ask` | One key for every delete and archive. Set it to `deny` to stop them all. |
 | Every other command, `issues create`, `issues update` and `issues comments create` included | `allow` | |

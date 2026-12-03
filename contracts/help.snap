@@ -5,13 +5,14 @@ Account commands start with your profile, a name you choose; none is ever assume
 For agents: linear skill show — read it before anything else
 
 What you can do:
-  sync                       copy what changed in Linear; your open issues become your tasks
-  issues search <words>      issues, projects and comments by words, offline
-  issues list assignee:none  narrow by team, project, state, label or sprint
-  issues show ENG-12         one issue with its state, assignee and comments
-  issues update ENG-12       change its state, assignee, labels or text in Linear
-  issues comments create     comment on an issue
-  folders add linear:all     copy project documents too, searchable with wcat
+  sync                            copy what changed in Linear; your open issues become your tasks
+  issues search <words>           issues, projects and comments by words, offline
+  issues list assignee:none       narrow by team, project, state, label or sprint
+  issues show ENG-12              one issue with its state, assignee and comments
+  issues create --title "Fix it"  make an issue: assignee, project, milestone, due day
+  issues update ENG-12            change its state, assignee, labels or text in Linear
+  issues comments create          comment on an issue
+  folders add linear:all          copy project documents too, searchable with wcat
 
 Search everything:    wcat search all '<words>' --compact   this tool's data with mail, chats and notes
 Other WireCat tools:  wcat --help

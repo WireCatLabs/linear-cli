@@ -7,7 +7,7 @@ ran it · ⛔ not tested offline, with the reason and where it is checked instea
 Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 [TESTING.md](TESTING.md) for how, and for the states and failures that cut across commands.
 
-**2764 ✅ · 94 ⛔ · 0 ❌** — 587 commands, 2271 options.
+**2789 ✅ · 94 ⛔ · 0 ❌** — 592 commands, 2291 options.
 
 | Command | Option | | Note |
 |---|---|---|---|
@@ -2664,6 +2664,14 @@ Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 | `documents history` |  | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
 | `documents history` | `--revision` | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
 | `documents context` |  | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `documents create` |  | ✅ |  |
+| `documents create` | `--title` | ✅ |  |
+| `documents create` | `--project` | ✅ |  |
+| `documents create` | `--text` | ✅ |  |
+| `documents update` |  | ✅ |  |
+| `documents update` | `--title` | ✅ |  |
+| `documents update` | `--project` | ✅ |  |
+| `documents update` | `--text` | ✅ |  |
 | `changes` |  | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
 | `changes` | `--since` | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
 | `changes` | `--until` | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
@@ -2746,6 +2754,11 @@ Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 | `issues search` | `--page` | ✅ |  |
 | `issues assign` |  | ✅ |  |
 | `issues assign` | `--due` | ✅ |  |
+| `issues comments list` |  | ✅ |  |
+| `issues comments list` | `--limit` | ✅ |  |
+| `issues comments list` | `--page` | ✅ |  |
+| `issues comments create` |  | ✅ |  |
+| `issues comments create` | `--text` | ✅ |  |
 | `issues create` |  | ✅ |  |
 | `issues create` | `--title` | ✅ |  |
 | `issues create` | `--description` | ✅ |  |
@@ -2755,7 +2768,9 @@ Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 | `issues create` | `--status` | ✅ |  |
 | `issues create` | `--label` | ✅ |  |
 | `issues create` | `--project` | ✅ |  |
+| `issues create` | `--due` | ✅ |  |
 | `issues create` | `--parent` | ✅ |  |
+| `issues create` | `--milestone` | ✅ |  |
 | `issues update` |  | ✅ |  |
 | `issues update` | `--title` | ✅ |  |
 | `issues update` | `--description` | ✅ |  |
@@ -2765,9 +2780,19 @@ Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 | `issues update` | `--status` | ✅ |  |
 | `issues update` | `--label` | ✅ |  |
 | `issues update` | `--project` | ✅ |  |
+| `issues update` | `--due` | ✅ |  |
 | `issues update` | `--parent` | ✅ |  |
-| `issues comments create` |  | ✅ |  |
-| `issues comments create` | `--text` | ✅ |  |
+| `issues update` | `--milestone` | ✅ |  |
+| `issues update` | `--add-label` | ✅ |  |
+| `issues update` | `--remove-label` | ✅ |  |
+| `milestones create` |  | ✅ |  |
+| `milestones create` | `--title` | ✅ |  |
+| `milestones create` | `--project` | ✅ |  |
+| `milestones create` | `--description` | ✅ |  |
+| `milestones create` | `--due` | ✅ |  |
+| `milestones list` |  | ✅ |  |
+| `milestones list` | `--limit` | ✅ |  |
+| `milestones list` | `--page` | ✅ |  |
 | `projects list` |  | ✅ |  |
 | `projects list` | `--limit` | ✅ |  |
 | `projects list` | `--page` | ✅ |  |

@@ -1,5 +1,5 @@
 import { retrying } from "@wirecat/cli-base/http"
-import { hostsFetch, Pacer, pacePathFor, serviceApiCommand } from "@wirecat/cli-core"
+import { hostsFetch, Pacer, pacePathFor, type ServiceApiReferences, serviceApiCommand } from "@wirecat/cli-core"
 import type { Command } from "commander"
 import { API, configuration } from "../config.js"
 import { contextOf, PACE, type ServiceEnvironment, tokenOf } from "../context.js"
@@ -27,4 +27,5 @@ export const API_OPTIONS = {
   definitions: () => import("../generated/definitions.js").then((module) => module.definitions),
 }
 
-export const apiCommand = (): Command => serviceApiCommand(API_OPTIONS)
+export const apiCommand = (references: ServiceApiReferences): Command =>
+  serviceApiCommand({ ...API_OPTIONS, references })

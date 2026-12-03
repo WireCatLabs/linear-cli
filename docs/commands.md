@@ -9450,6 +9450,46 @@ linear documents context <document>
 
 **Example:** `linear personal documents context DOC_ID`
 
+### `linear documents create`
+
+make a Linear document in a project; the answer has its url
+
+**Changes something in the service.**
+
+```sh
+linear documents create [options]
+```
+
+| Option | What it does |
+|---|---|
+| `--title <title>` | the document's title. |
+| `--project <project>` | the project it belongs to, by its id, name or a part only it has. |
+| `--text <text>` | its text as Markdown; - reads it from stdin. |
+
+**Example:** `linear work documents create --title "Example: upgrade notes" --project "Billing revamp" --text "# Notes"`
+
+### `linear documents update`
+
+change a Linear document; --text replaces its whole text
+
+**Changes something in the service.**
+
+```sh
+linear documents update <document> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `document` | required | the document's id or its Linear link. |
+
+| Option | What it does |
+|---|---|
+| `--title <title>` | the document's title. |
+| `--project <project>` | the project it belongs to, by its id, name or a part only it has. |
+| `--text <text>` | its text as Markdown; - reads it from stdin. |
+
+**Example:** `linear work documents update 00000000-0000-4000-8000-000000000000 --title "Example: new title"`
+
 ## `linear changes`
 
 list the documents the sync added, changed, removed or brought back, newest first
@@ -9774,7 +9814,7 @@ linear notes add <document> <text> [options]
 |---|---|
 | `--title <title>` | a title for the note. |
 
-**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 18 more; every field: linear commands info notes add
+**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 19 more; every field: linear commands info notes add
 
 **Next usually:** `linear notes show <document> <note>`, `linear notes edit <document> <note> <text>`, `linear notes remove <document> <note>`
 
@@ -9798,7 +9838,7 @@ linear notes list <document> [query] [options]
 | `--limit <n>` | how many notes to return. Default: `50`. |
 | `--page <n>` | which page to return. Default: `1`. |
 
-**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 18 more; every field: linear commands info notes list
+**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 19 more; every field: linear commands info notes list
 
 **Next usually:** `linear notes show <document> <note>`, `linear notes edit <document> <note> <text>`, `linear notes remove <document> <note>`
 
@@ -9817,7 +9857,7 @@ linear notes show <document> <note>
 | `document` | required | Linear file or folder id or URL in the local catalog, or a document:<n> ref. |
 | `note` | required | note:<id> reference, as notes list prints it. |
 
-**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 18 more; every field: linear commands info notes show
+**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 19 more; every field: linear commands info notes show
 
 **Next usually:** `linear notes edit <document> <note> <text>`, `linear notes remove <document> <note>`
 
@@ -9843,7 +9883,7 @@ linear notes edit <document> <note> <text> [options]
 |---|---|
 | `--revision <n>` | revision from notes show; a newer note is not overwritten. |
 
-**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 18 more; every field: linear commands info notes edit
+**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 19 more; every field: linear commands info notes edit
 
 **Next usually:** `linear notes show <document> <note>`, `linear notes remove <document> <note>`
 
@@ -10181,7 +10221,7 @@ linear issues list [query] [options]
 | `--limit <n>` | rows per page, 1–500. Default: `50`. |
 | `--page <n>` | which page, starting at 1. Default: `1`. |
 
-**Returns:** tracker issue — kind, external_id, deleted; every field: linear commands info issues list
+**Returns:** tracker issue — kind, external_id, deleted, key, identifier, title, description, url, and 23 more; every field: linear commands info issues list
 
 **Example:** `linear work issues list type:started`, `linear work issues list label:Bug assignee:none --json`
 
@@ -10244,6 +10284,54 @@ linear issues assign <issue> [options]
 
 **Example:** `linear work issues assign ENG-12 --due 2026-12-01`
 
+### `linear issues comments`
+
+comments on the tracker's issues
+
+#### `linear issues comments list`
+
+an issue's comments, newest change first; an empty list means it has none in the copy
+
+```sh
+linear issues comments list <issue> [query] [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `issue` | required | the issue's key (ENG-12), id or tracker: ref. |
+| `query` | optional | field:value terms that narrow the list — the fields are below. |
+
+| Option | What it does |
+|---|---|
+| `--limit <n>` | rows per page, 1–500. Default: `50`. |
+| `--page <n>` | which page, starting at 1. Default: `1`. |
+
+**Returns:** tracker comment — kind, external_id, deleted; every field: linear commands info issues comments list
+
+**Example:** `linear work issues comments list ENG-12`
+
+#### `linear issues comments create`
+
+add a comment to an issue in the tracker, then store it
+
+**Changes something in the service.**
+
+```sh
+linear issues comments create <issue> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `issue` | required | the issue's key (ENG-12), id or tracker: ref. |
+
+| Option | What it does |
+|---|---|
+| `--text <text>` | the comment, as it is to read. |
+
+**Returns:** tracker write — operation_id, untrusted, issue, comment, milestone; every field: linear commands info issues comments create
+
+**Example:** `linear work issues comments create ENG-12 --text "Example: fixed in the next release"`
+
 ### `linear issues create`
 
 make an issue in the tracker, then store the tracker's copy of it
@@ -10259,16 +10347,18 @@ linear issues create [options]
 | `--title <title>` | the issue's title. |
 | `--description <text>` | the issue's text; an empty value clears it. |
 | `--team <team>` | the team, by its id, key or name; left out, the copy's only team. |
-| `--assignee <user>` | the user, by id, name or e-mail; empty for none; anyone but you checks issues.assign-others. |
+| `--assignee <user>` | the user, by id, name, handle or e-mail; empty for none; anyone but you checks issues.assign-others. |
 | `--priority <n>` | critical or urgent (1), high (2), medium (3), low (4), none or empty (0), a 0.0–1.0 score or the old 0–4. |
 | `--status <state>` | the workflow state, by its id or a name only one of the team's states has. |
 | `--label <label>` | a label by its id or name; repeat it for each; replaces the issue's labels, and one empty value clears them. Default: ``. |
-| `--project <project>` | the project, by its id or name; empty for none. |
+| `--project <project>` | the project, by its id, name or a part only it has; empty for none. |
+| `--due <time>` | the day it is due: 2026-12-10, today or 3d from now; empty for none. |
 | `--parent <id>` | the issue this one is part of, by its key or id; empty for none. |
+| `--milestone <milestone>` | the project's milestone, by its id or name; with no project, its own is set; empty for none. |
 
-**Returns:** tracker write — operation_id, untrusted, issue, comment; every field: linear commands info issues create
+**Returns:** tracker write — operation_id, untrusted, issue, comment, milestone; every field: linear commands info issues create
 
-**Example:** `linear work issues create --title "Example: invoices fail for EUR" --team ENG --label Bug`, `linear work issues create --title "Example: write the guide" --assignee ada@example.com --priority high`
+**Example:** `linear work issues create --title "Example: invoices fail for EUR" --team ENG --label Bug`, `linear work issues create --title "Example: write the guide" --assignee ada@example.com --priority high --due 2026-12-10`
 
 ### `linear issues update`
 
@@ -10289,42 +10379,66 @@ linear issues update <issue> [options]
 | `--title <title>` | the issue's title. |
 | `--description <text>` | the issue's text; an empty value clears it. |
 | `--team <team>` | the team, by its id, key or name; left out, the copy's only team. |
-| `--assignee <user>` | the user, by id, name or e-mail; empty for none; anyone but you checks issues.assign-others. |
+| `--assignee <user>` | the user, by id, name, handle or e-mail; empty for none; anyone but you checks issues.assign-others. |
 | `--priority <n>` | critical or urgent (1), high (2), medium (3), low (4), none or empty (0), a 0.0–1.0 score or the old 0–4. |
 | `--status <state>` | the workflow state, by its id or a name only one of the team's states has. |
 | `--label <label>` | a label by its id or name; repeat it for each; replaces the issue's labels, and one empty value clears them. Default: ``. |
-| `--project <project>` | the project, by its id or name; empty for none. |
+| `--project <project>` | the project, by its id, name or a part only it has; empty for none. |
+| `--due <time>` | the day it is due: 2026-12-10, today or 3d from now; empty for none. |
 | `--parent <id>` | the issue this one is part of, by its key or id; empty for none. |
+| `--milestone <milestone>` | the project's milestone, by its id or name; with no project, its own is set; empty for none. |
+| `--add-label <label>` | a label to add, keeping the others; repeat it for each. Default: ``. |
+| `--remove-label <label>` | a label to take away; repeat it for each. Default: ``. |
 
-**Returns:** tracker write — operation_id, untrusted, issue, comment; every field: linear commands info issues update
+**Returns:** tracker write — operation_id, untrusted, issue, comment, milestone; every field: linear commands info issues update
 
-**Example:** `linear work issues update ENG-12 --status "In Progress"`, `linear work issues update ENG-12 --assignee ""`
+**Example:** `linear work issues update ENG-12 --status "In Progress"`, `linear work issues update ENG-12 --add-label Bug --due 2026-12-10`
 
-### `linear issues comments`
+## `linear milestones`
 
-comments on the tracker's issues; issues show lists an issue's
+the milestones of the tracker's projects: name, project and target date
 
-#### `linear issues comments create`
+### `linear milestones create`
 
-add a comment to an issue in the tracker, then store it
+make a milestone in a project, then store the tracker's copy of it
 
 **Changes something in the service.**
 
 ```sh
-linear issues comments create <issue> [options]
+linear milestones create [options]
+```
+
+| Option | What it does |
+|---|---|
+| `--title <title>` | the milestone's name. |
+| `--project <project>` | the project, by its id, name or a part only it has. |
+| `--description <text>` | the milestone's text. |
+| `--due <time>` | its target day: 2026-12-10, today or 3d from now. |
+
+**Returns:** tracker write — operation_id, untrusted, issue, comment, milestone; every field: linear commands info milestones create
+
+**Example:** `linear work milestones create --title "Example: beta" --project "Billing revamp" --due 2026-12-10`
+
+### `linear milestones list`
+
+milestones copied from the tracker, newest change first
+
+```sh
+linear milestones list [query] [options]
 ```
 
 | Argument | | What it is |
 |---|---|---|
-| `issue` | required | the issue's key (ENG-12), id or tracker: ref. |
+| `query` | optional | field:value terms that narrow the list — the fields are below. |
 
 | Option | What it does |
 |---|---|
-| `--text <text>` | the comment, as it is to read. |
+| `--limit <n>` | rows per page, 1–500. Default: `50`. |
+| `--page <n>` | which page, starting at 1. Default: `1`. |
 
-**Returns:** tracker write — operation_id, untrusted, issue, comment; every field: linear commands info issues comments create
+**Returns:** tracker milestone — kind, external_id, deleted; every field: linear commands info milestones list
 
-**Example:** `linear work issues comments create ENG-12 --text "Example: fixed in the next release"`
+**Example:** `linear work milestones list`, `linear work milestones list project:"Billing revamp"`
 
 ## `linear projects`
 
@@ -10394,7 +10508,7 @@ linear teams list [query] [options]
 
 | Option | What it does |
 |---|---|
-| `--limit <n>` | rows per page, 1–500. Default: `50`. |
+| `--limit <n>` | rows per page, 1–500. Default: `500`. |
 | `--page <n>` | which page, starting at 1. Default: `1`. |
 
 **Returns:** tracker team — kind, external_id, deleted; every field: linear commands info teams list
@@ -10419,7 +10533,7 @@ linear users list [query] [options]
 
 | Option | What it does |
 |---|---|
-| `--limit <n>` | rows per page, 1–500. Default: `50`. |
+| `--limit <n>` | rows per page, 1–500. Default: `500`. |
 | `--page <n>` | which page, starting at 1. Default: `1`. |
 
 **Returns:** tracker user — kind, external_id, deleted; every field: linear commands info users list
@@ -10444,7 +10558,7 @@ linear states list [query] [options]
 
 | Option | What it does |
 |---|---|
-| `--limit <n>` | rows per page, 1–500. Default: `50`. |
+| `--limit <n>` | rows per page, 1–500. Default: `500`. |
 | `--page <n>` | which page, starting at 1. Default: `1`. |
 
 **Returns:** tracker state — kind, external_id, deleted; every field: linear commands info states list
@@ -10469,7 +10583,7 @@ linear labels list [query] [options]
 
 | Option | What it does |
 |---|---|
-| `--limit <n>` | rows per page, 1–500. Default: `50`. |
+| `--limit <n>` | rows per page, 1–500. Default: `500`. |
 | `--page <n>` | which page, starting at 1. Default: `1`. |
 
 **Returns:** tracker label — kind, external_id, deleted; every field: linear commands info labels list

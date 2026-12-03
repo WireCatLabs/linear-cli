@@ -28,13 +28,17 @@ const API_KEYS = {
   comment: "api.comment-create",
   milestone: "api.project-milestone-create",
 } as const
+const DOCUMENT_KEYS: Readonly<Record<string, string[]>> = {
+  "documents create": ["api.document-create"],
+  "documents update": ["api.document-update"],
+}
 const trackerKeys = trackerAlsoChecks((one) => [API_KEYS[one]])
 export const permissions = commandPermissions({
   ...shared,
   // Without the tracker's defaults a --dry-run would call issues.assign-others allowed while the write refuses it.
   defaults: { ...shared.defaults, ...TRACKER_WRITE_DEFAULTS },
   extra: [...shared.extra, ...TRACKER_WRITE_EXTRA_KEYS],
-  alsoChecks: (path) => [...trackerKeys(path), ...shared.alsoChecks(path)],
+  alsoChecks: (path) => [...trackerKeys(path), ...(DOCUMENT_KEYS[path.join(" ")] ?? []), ...shared.alsoChecks(path)],
 })
 
 export const configuration: Configuration = settingsFor(IDENTITY, { permissions })

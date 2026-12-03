@@ -16,7 +16,8 @@ export interface ServiceEnvironment extends BaseEnvironment {
 }
 
 // A personal API key gets 2,500 requests an hour: https://linear.app/developers/rate-limiting
-export const PACE = { perMinute: 40, burst: 10 }
+// One sync is about 19 of them: a smaller burst made each sync wait.
+export const PACE = { perMinute: 40, burst: 25 }
 
 /**
  * Settings, keyring and the run come from cli-core's `baseContext` and nowhere else: a command that resolves settings

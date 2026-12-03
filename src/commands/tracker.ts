@@ -9,6 +9,7 @@ import {
   serviceApiWriter,
   TRACKER_WRITES,
   type TrackerRun,
+  trackerApiReferences,
   trackerSourceFromManifest,
   trackerWriterFromManifest,
 } from "@wirecat/cli-core"
@@ -18,6 +19,7 @@ import { contextOf, tokenOf } from "../context.js"
 import { HOOK_OPTIONS, SOURCE } from "../generated/wirecat-config.js"
 import { IDENTITY } from "../identity.js"
 import { API_OPTIONS } from "./api.js"
+import { documentWrites } from "./document-writes.js"
 import { linearDocuments } from "./documents.js"
 
 // cli-core seeds linear as a tracker in its registry, so the store gets no provider entry from here.
@@ -82,6 +84,9 @@ const open = async (command: Command, { readOnly }: { readOnly: boolean }): Prom
   }
 }
 
+/** What a raw `api` write and the documents writes know of the copy: names for ids, the shared keys, the answer kept. */
+export const REFERENCES = trackerApiReferences(SOURCE, { api: API.manifest, open })
+
 /**
  * cli-core's tracker commands over the source wirecat.config.ts describes (sync, issues, the lists and the writes),
  * and its documents commands, whose sync runs as the second part of the tracker's one `sync`.
@@ -89,6 +94,15 @@ const open = async (command: Command, { readOnly }: { readOnly: boolean }): Prom
 export const trackerCommands = (): Command[] => {
   const library = linearDocuments()
   const holder = new Command(IDENTITY.command)
-  addTrackerCommands(holder, { app: IDENTITY, open, writes: TRACKER_WRITES, documents: library.sync })
+  addTrackerCommands(holder, {
+    app: IDENTITY,
+    open,
+    writes: TRACKER_WRITES,
+    milestones: true,
+    identifiers: true,
+    documents: library.sync,
+  })
+  const documents = library.commands.find((one) => one.name() === "documents")
+  for (const one of documentWrites(REFERENCES, write)) documents?.addCommand(one)
   return [...library.commands, ...holder.commands]
 }
