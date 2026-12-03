@@ -22,7 +22,12 @@ export const API = {
 
 const shared = serviceApiPermissions(API)
 // An issues write also checks its operation's api key, so --dry-run names it beside the command's own.
-const API_KEYS = { create: "api.issue-create", update: "api.issue-update", comment: "api.comment-create" } as const
+const API_KEYS = {
+  create: "api.issue-create",
+  update: "api.issue-update",
+  comment: "api.comment-create",
+  milestone: "api.project-milestone-create",
+} as const
 const trackerKeys = trackerAlsoChecks((one) => [API_KEYS[one]])
 export const permissions = commandPermissions({
   ...shared,
