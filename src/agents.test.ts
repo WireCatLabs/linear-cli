@@ -172,3 +172,25 @@ it("documents create and update answer the document's url, and take the project 
   expect(preview.code).not.toBe(0)
   expect((await cli("documents", "update", link)).err).toContain("--title, --text or --project")
 })
+
+it("milestones, an issue's comments, and every field of a create and a label change, previewed", async () => {
+  const { cli } = await named()
+  const ok = async (...args: string[]) => {
+    const ran = await cli(...args)
+    expect(ran.code, ran.err).toBe(0)
+    return ran.body
+  }
+  expect((await ok("milestones", "list", "--limit", "10", "--page", "1"))?.items).toHaveLength(2)
+  expect((await ok("issues", "comments", "list", "ENG-525", "--limit", "10", "--page", "1"))?.items).toBeDefined()
+  await ok(
+    ...["milestones", "create", "--title", "GA", "--project", "node.js", "--description", "Synthetic"],
+    ...["--due", "2026-12-20", "--dry-run"],
+  )
+  await ok(
+    ...["issues", "create", "--title", "Synthetic", "--team", "ENG", "--description", "Synthetic"],
+    ...["--status", "name 1", "--label", "name 1", "--project", "node.js", "--parent", "ENG-525", "--dry-run"],
+  )
+  await ok("issues", "update", "ENG-525", "--label", "name 1", "--milestone", "name 2", "--dry-run")
+  const link = "https://linear.app/example/document/notes-0123abcdef01"
+  await ok("documents", "update", link, "--title", "Notes", "--project", "node.js", "--dry-run")
+})
