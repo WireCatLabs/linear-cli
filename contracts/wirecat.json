@@ -6623,6 +6623,34 @@
     {
       "path": [
         "issues",
+        "comments",
+        "list"
+      ],
+      "summary": "an issue's comments, newest change first; an empty list means it has none in…",
+      "effects": {
+        "remote": "none",
+        "local": "read"
+      },
+      "permission": "issues.comments.list",
+      "entity": "tracker_comment"
+    },
+    {
+      "path": [
+        "issues",
+        "comments",
+        "create"
+      ],
+      "summary": "add a comment to an issue in the tracker, then store it",
+      "effects": {
+        "remote": "write",
+        "local": "write"
+      },
+      "permission": "issues.comments.create",
+      "entity": "tracker_write"
+    },
+    {
+      "path": [
+        "issues",
         "create"
       ],
       "summary": "make an issue in the tracker, then store the tracker's copy of it",
@@ -6644,20 +6672,6 @@
         "local": "write"
       },
       "permission": "issues.update",
-      "entity": "tracker_write"
-    },
-    {
-      "path": [
-        "issues",
-        "comments",
-        "create"
-      ],
-      "summary": "add a comment to an issue in the tracker, then store it",
-      "effects": {
-        "remote": "write",
-        "local": "write"
-      },
-      "permission": "issues.comments.create",
       "entity": "tracker_write"
     },
     {
@@ -7107,6 +7121,7 @@
         "updated_at",
         "deleted_at",
         "tags",
+        "author",
         "excerpt",
         "found_by"
       ]
