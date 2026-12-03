@@ -32,8 +32,8 @@ run the command without one and ask the owner which of the listed profiles to us
 1. Bring the copy up to date: `linear <profile> sync --json`. Run it again until `complete` is true; read `gaps`.
 2. Find: `wcat search all '<a few words>' --compact`. Without wcat: `linear <profile> issues search <key words> --json`
    (issues, projects, comments) and `linear <profile> search <words> --json` (project documents).
-3. Narrow: `linear <profile> issues list assignee:cameron project:P-ENG-12 due:2026-12-01..2026-12-05 --json`. A field
-   takes an id, a name, a handle or a part only one row has; `due:none`, `type:started`, `milestone:"Beta"` work too.
+3. Narrow: `linear <profile> issues list type:open assignee:cameron project:P-ENG-12 --json`. A field takes an id, a
+   name, a handle or a part only one row has. Also `due:2026-12-04`, `due:2026-12-01..2026-12-05`, `milestone:"Beta"`.
 4. Read one: `linear <profile> issues show ENG-12 --json`, with its state, assignee and comments.
 5. Change: `issues create --title '<title>' --assignee cameron --priority high --due 2026-12-10 --milestone Beta`,
    `issues update ENG-12 --status Done --add-label Bug`, `issues comments create ENG-12 --text '<text>'`.
@@ -46,7 +46,6 @@ run the command without one and ask the owner which of the listed profiles to us
 - The URL of one: `linear <profile> documents list --json` after a sync with `folders add linear:all`; each has `url`.
 - `linear <profile> documents create --title '<title>' --project node --text - < notes.md --json`: the answer has
   `document.url`. `documents update <id or link> --text -` replaces the whole text.
-- The same as a raw call: `api document-create --body '{"input":{"title":"Notes","projectId":"node","content":"# Hi"}}'`.
 
 ## Boundaries
 

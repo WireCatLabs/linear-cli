@@ -37,8 +37,8 @@ command without one stops with exit code 2 and lists the profiles on this comput
 linear work sync
 ```
 
-The first `sync` copies the teams, users, workflow states, labels, projects, sprints, issues and comments your key can
-see. Each later `sync` takes only what changed. Once a day it also finds what was deleted in Linear, and its answer
+The first `sync` copies the teams, users, workflow states, labels, projects, milestones, sprints, issues and comments your
+key can see. Each later `sync` takes only what changed. Once a day it also finds what was deleted in Linear, and its answer
 says when it will check next. `sync --rescan` copies everything again.
 
 A long first sync stops before its time limit and says so. Run `sync` again, and it goes on from where it stopped.
@@ -48,6 +48,8 @@ A long first sync stops before its time limit and says so. Run `sync` again, and
 ```sh
 linear work issues list type:started                  # in progress
 linear work issues list label:Bug assignee:none       # bugs nobody has
+linear work issues list type:open due:2026-12-04      # open and due that day
+linear work issues list assignee:anna project:billing # a first name or part of a name is enough
 linear work issues show ENG-12                        # one issue with its state, assignee and comments
 linear work issues search invoice currency            # every word, in any order
 linear work issues search "why do refunds round wrong?"
@@ -67,6 +69,7 @@ Linear calls its sprints cycles.
 linear work sprints list                              # each team's sprints: number, start and end
 linear work issues list sprint:none                   # issues in no sprint
 linear work projects list                             # status, lead, teams and target date
+linear work milestones list project:billing           # a project's milestones
 linear work teams list
 linear work users list
 ```
@@ -79,14 +82,16 @@ linear work users list
 linear work issues create --title "Export invoices as CSV" --team ENG --label Bug
 linear work issues update ENG-12 --status Done
 linear work issues update ENG-12 --assignee anna@example.com --priority high
+linear work issues update ENG-12 --add-label Bug --due 2026-12-10 --milestone Beta
 linear work issues comments create ENG-12 --text "Fixed in the next release"
+linear work milestones create --title Beta --project billing --due 2026-12-20
 ```
 
 Each change goes to Linear, and the copy then stores Linear's answer. What you leave out keeps its value. A state,
 label, project or team is named as Linear shows it.
 
-An issue change runs without a question unless you set its permission to `ask`. `--dry-run` shows what the change
-would send and which permissions it checks, and sends nothing. Giving an issue to anyone but you is refused until you allow
+An issue change runs without a question unless you set its permission to `ask`. `--dry-run` shows each field
+before and after and which permissions it checks, and sends nothing. A name or an id Linear does not have fails there too. Giving an issue to anyone but you is refused until you allow
 `issues.assign-others`, as [permissions](permissions.md) shows.
 
 ## Your issues as tasks
@@ -118,6 +123,12 @@ linear work changes --since 7d                        # documents added, changed
 `folders add` also takes one project's id, and `folders remove` stops copying a project. `search` finds documents by
 their words, and by meaning once they are indexed. `documents show` prints one document, and
 `documents export --output release.md` writes it to a Markdown file.
+
+`documents create` makes one in Linear and answers with its link. `documents update` replaces its text or title:
+
+```sh
+linear work documents create --title "Release notes" --project billing --text - < notes.md
+```
 
 ## Output for scripts
 

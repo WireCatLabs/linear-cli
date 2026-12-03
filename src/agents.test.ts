@@ -26,8 +26,15 @@ const setup = async (arrange: (tracker: TrackerManifestFake) => void) => {
     return ELSEWHERE.test(body) ? rest.fetch(input, init) : tracker.fetch(input, init)
   }
   const cli = async (...args: string[]) => {
-    const ran = await runCli([profile, ...args, "--json"], { keyring, service: { fetch }, stdin: FAKE_MANIFEST_TOKEN })
-    return { ...ran, body: ran.out ? (ran.json() as { items: Record<string, unknown>[]; item: Record<string, unknown> }) : undefined }
+    const ran = await runCli([profile, ...args, ...(args.some((one) => one.startsWith("--json")) ? [] : ["--json"])], {
+      keyring,
+      service: { fetch },
+      stdin: FAKE_MANIFEST_TOKEN,
+    })
+    return {
+      ...ran,
+      body: ran.out ? (ran.json() as { items: Record<string, unknown>[]; item: Record<string, unknown> }) : undefined,
+    }
   }
   expect((await cli("session", "start")).code).toBe(0)
   const synced = await cli("sync")
@@ -42,7 +49,7 @@ const named = async () => {
   const one = await setup((tracker) => {
     Object.assign(rowOf(tracker.rows.user, "user-2"), { name: "Cameron Example", displayName: "cameron" })
     Object.assign(rowOf(tracker.rows.project, "project-1"), { name: "Node.js runtime upgrade Q4" })
-    Object.assign(rowOf(tracker.rows.milestone, "milestone-1"), { name: "Patch day (9–10 Dec)" })
+    Object.assign(rowOf(tracker.rows.milestone, "milestone-1"), { name: "🩹 Patch day (9–10 Dec)" })
     Object.assign(rowOf(tracker.rows.team, "team-1"), { name: "Engineering", key: "ENG" })
     Object.assign(rowOf(tracker.rows.issue, "issue-1"), {
       identifier: "ENG-525",
@@ -56,15 +63,19 @@ const named = async () => {
 
 it("finds issues by a handle, a part of a project's name and a due day, with the names beside the ids", async () => {
   const { cli } = await named()
-  const found = await cli("issues", "list", "assignee:cameron", 'project:"node.js"', "due:2026-12-04")
+  const found = await cli("issues", "list", "type:open", "assignee:cameron", 'project:"node.js"', "due:2026-12-04")
   expect(found.body?.items, found.err).toMatchObject([
     {
       identifier: "ENG-525",
       team_key: "ENG",
       project_name: "Node.js runtime upgrade Q4",
-      milestone_name: "Patch day (9–10 Dec)",
+      milestone_name: "🩹 Patch day (9–10 Dec)",
       assignee_name: "Cameron Example",
     },
+  ])
+  const picked = await cli("issues", "list", "due:2026-12-04", "--json=identifier,due_date,project_name")
+  expect(picked.body?.items, picked.err).toMatchObject([
+    { identifier: "ENG-525", due_date: "2026-12-04", project_name: "Node.js runtime upgrade Q4" },
   ])
   expect((await cli("issues", "list", "due:none")).body?.items).toEqual([])
   expect((await cli("issues", "list", "due:2026-12-01..2026-12-05")).body?.items).toHaveLength(1)
@@ -83,7 +94,18 @@ it("asks Linear for a project by the id only its site shows", async () => {
 
 it("a --dry-run shows an issue to make with its ids found, names what refuses it, and fails on a wrong id", async () => {
   const { cli, asked } = await named()
-  const args = ["issues", "create", "--title", "Synthetic", "--team", "ENG", "--priority", "high", "--due", "2026-12-10"]
+  const args = [
+    "issues",
+    "create",
+    "--title",
+    "Synthetic",
+    "--team",
+    "ENG",
+    "--priority",
+    "high",
+    "--due",
+    "2026-12-10",
+  ]
   const good = await cli(...args, "--assignee", "cameron", "--milestone", "patch day", "--dry-run")
   expect(good.code, good.err).toBe(0)
   expect(good.body?.item).toMatchObject({
@@ -92,14 +114,28 @@ it("a --dry-run shows an issue to make with its ids found, names what refuses it
       refused_by: ["issues.assign-others"],
       changes: expect.arrayContaining([
         { field: "assignee", to: { id: "user-2", name: "Cameron Example" } },
-        { field: "milestone", to: { id: "milestone-1", name: "Patch day (9–10 Dec)" } },
+        { field: "milestone", to: { id: "milestone-1", name: "🩹 Patch day (9–10 Dec)" } },
         { field: "due_date", to: "2026-12-10" },
       ]),
     },
   })
   expect(JSON.stringify(good.body)).toContain("api.issue-create")
+  const whole = await cli(...args, "--milestone", "🩹 Patch day (9–10 Dec)", "--dry-run")
+  expect(whole.code, whole.err).toBe(0)
   const every = await cli(
-    ...["issues", "update", "ENG-525", "--title", "Synthetic", "--description", "", "--team", "ENG", "--status", "name 1"],
+    ...[
+      "issues",
+      "update",
+      "ENG-525",
+      "--title",
+      "Synthetic",
+      "--description",
+      "",
+      "--team",
+      "ENG",
+      "--status",
+      "name 1",
+    ],
     ...["--priority", "", "--add-label", "name 1", "--remove-label", "name 2", "--project", "node.js", "--parent", ""],
     ...["--assignee", "", "--due", "", "--dry-run"],
   )

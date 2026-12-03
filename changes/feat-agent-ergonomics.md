@@ -6,8 +6,13 @@
 - **Names where an id was needed**: a handle, a first name, part of a project's name or `P-ENG-12`, in the filters, the
   writes and the raw `api` writes.
 
+### Changed — may break callers
+
+- **A raw `api` write that gives an issue to anyone but you needs `issues.assign-others`**, as `issues update` does. It is
+  refused by default: `linear <profile> config set permissions.issues.assign-others allow` lifts it.
+- **`--dry-run` refuses an id or a name Linear's copy does not have**, instead of reporting success.
+
 ### Fixed
 
 - **A raw `api` write answers the `url`** and `slugId` of what it made, and the copy has the change at once.
-- **`--dry-run` refuses an id or a name Linear's copy does not have**, instead of reporting success.
 - **The skill is found for projects, milestones and documents too**, not only for issues.
