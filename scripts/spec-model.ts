@@ -1,7 +1,27 @@
 import { join } from "node:path"
 import { type ApiModel, adaptGraphql, readGraphql } from "@wirecat/cli-base/codegen"
+import config from "../wirecat.config.ts"
 
 const URL = "https://api.linear.app/graphql"
+
+const { issue, comment, milestone } = config.source.writes
+const document = "success document { id title slugId url updatedAt project { id } }"
+const project = "success project { id name slugId url targetDate }"
+/**
+ * What a raw write answers: the link to open, and for an issue, comment or milestone the fields the copy keeps, so the
+ * next read shows the write. The default is the id alone.
+ */
+const ANSWERS: Readonly<Record<string, string>> = {
+  issueCreate: issue.create.selection,
+  issueUpdate: issue.update.selection,
+  commentCreate: comment.create.selection,
+  projectMilestoneCreate: milestone.create.selection,
+  projectMilestoneUpdate: milestone.create.selection,
+  documentCreate: document,
+  documentUpdate: document,
+  projectCreate: project,
+  projectUpdate: project,
+}
 
 /** The schema as committed; readGraphql refuses one whose hash no longer matches provenance.json. */
 export const specModel = async (root: string): Promise<{ model: ApiModel; notes: string[] }> => {
@@ -27,5 +47,9 @@ export const specModel = async (root: string): Promise<{ model: ApiModel; notes:
       "query.initiativeUpdate": "a mutation of the same name takes its id; the query reads one initiative status post",
     },
   })
+  for (const { binding } of model.operations) {
+    const selection = binding.kind === "graphql" ? ANSWERS[binding.field] : undefined
+    if (binding.kind === "graphql" && selection) binding.selection = `lastSyncId ${selection}`
+  }
   return { model, notes: [] }
 }

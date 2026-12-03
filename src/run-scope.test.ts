@@ -26,15 +26,15 @@ describe("each remote command runs inside cli-core's run", () => {
       ),
       "mcp serve": "listens until stopped",
       "memories extract": "needs a synced document and a model; cli-core's documents kit runs it in its run",
+      "issues list": "asks Linear only for a project's own id such as P-ENG-12; src/agents.test.ts does",
+      "documents create": "needs a synced copy: src/agents.test.ts runs it",
+      "documents update": "needs a synced copy: src/agents.test.ts runs it",
       sync: "cli-core's addTrackerCommands runs it in its run; src/tracker-contracts.test.ts syncs",
       ...Object.fromEntries(
-        // Linear's writes in wirecat.config.ts name no milestone, so cli-core mounts no `milestones create` here.
-        Object.entries(TRACKER_WRITE_KEYS)
-          .filter(([write]) => write !== "milestone")
-          .map(([, key]) => [
-            key.replaceAll(".", " "),
-            "cli-core's addTrackerCommands runs it in its run; it needs a synced copy: src/writes.test.ts runs it",
-          ]),
+        Object.entries(TRACKER_WRITE_KEYS).map(([, key]) => [
+          key.replaceAll(".", " "),
+          "cli-core's addTrackerCommands runs it in its run; it needs a synced copy: src/writes.test.ts runs it",
+        ]),
       ),
       doctor:
         "cli-core's appDoctorCommand answers --online outside a run of its own; drop this once core runs it inside",

@@ -102,7 +102,11 @@ it.each(API.manifest.operations.map((operation) => [operation.command, operation
   "sends %s as the spec describes it",
   async (_, operation) => {
     writeFileSync(upload, new Uint8Array([0x89, 0x50, 0x4e, 0x47]))
-    withPermissions({ api: "allow", ...Object.fromEntries(deleteKeys.map((key) => [key, "allow"])) })
+    withPermissions({
+      api: "allow",
+      "issues.assign-others": "allow",
+      ...Object.fromEntries(deleteKeys.map((key) => [key, "allow"])),
+    })
     const service = fake()
     const ran = await runCli(["personal", "api", operation.command, ...argsOf(operation), "--json"], { service })
     expect(ran.code, ran.err).toBe(0)

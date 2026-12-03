@@ -3247,7 +3247,7 @@ export const operations: readonly ManifestOperation[] = [
       variables: {
         input: "CommentCreateInput!",
       },
-      selection: "lastSyncId comment { id } success",
+      selection: "lastSyncId success comment { id createdAt updatedAt archivedAt body url issue { id } user { id } }",
     },
     effect: "write",
     summary:
@@ -6312,7 +6312,7 @@ export const operations: readonly ManifestOperation[] = [
       variables: {
         input: "DocumentCreateInput!",
       },
-      selection: "lastSyncId document { id } success",
+      selection: "lastSyncId success document { id title slugId url updatedAt project { id } }",
     },
     effect: "write",
     summary:
@@ -6613,7 +6613,7 @@ export const operations: readonly ManifestOperation[] = [
         input: "DocumentUpdateInput!",
         id: "String!",
       },
-      selection: "lastSyncId document { id } success",
+      selection: "lastSyncId success document { id title slugId url updatedAt project { id } }",
     },
     effect: "write",
     summary:
@@ -13935,7 +13935,8 @@ export const operations: readonly ManifestOperation[] = [
       variables: {
         input: "IssueCreateInput!",
       },
-      selection: "lastSyncId issue { id } success",
+      selection:
+        "lastSyncId success issue { id createdAt updatedAt archivedAt identifier title description url priority dueDate completedAt canceledAt state { id } team { id } project { id } projectMilestone { id } cycle { id } assignee { id } creator { id } parent { id } labels { nodes { id } } trashed }",
     },
     effect: "write",
     summary:
@@ -17056,7 +17057,8 @@ export const operations: readonly ManifestOperation[] = [
         input: "IssueUpdateInput!",
         id: "String!",
       },
-      selection: "lastSyncId issue { id } success",
+      selection:
+        "lastSyncId success issue { id createdAt updatedAt archivedAt identifier title description url priority dueDate completedAt canceledAt state { id } team { id } project { id } projectMilestone { id } cycle { id } assignee { id } creator { id } parent { id } labels { nodes { id } } trashed }",
     },
     effect: "write",
     summary:
@@ -19579,7 +19581,7 @@ export const operations: readonly ManifestOperation[] = [
         slackChannelName: "String",
         input: "ProjectCreateInput!",
       },
-      selection: "lastSyncId project { id } success",
+      selection: "lastSyncId success project { id name slugId url targetDate }",
     },
     effect: "write",
     summary:
@@ -20264,7 +20266,8 @@ export const operations: readonly ManifestOperation[] = [
       variables: {
         input: "ProjectMilestoneCreateInput!",
       },
-      selection: "lastSyncId projectMilestone { id } success",
+      selection:
+        "lastSyncId success projectMilestone { id createdAt updatedAt archivedAt name description targetDate project { id } }",
     },
     effect: "write",
     summary:
@@ -20547,7 +20550,8 @@ export const operations: readonly ManifestOperation[] = [
         input: "ProjectMilestoneUpdateInput!",
         id: "String!",
       },
-      selection: "lastSyncId projectMilestone { id } success",
+      selection:
+        "lastSyncId success projectMilestone { id createdAt updatedAt archivedAt name description targetDate project { id } }",
     },
     effect: "write",
     summary:
@@ -21488,7 +21492,7 @@ export const operations: readonly ManifestOperation[] = [
         input: "ProjectUpdateInput!",
         id: "String!",
       },
-      selection: "lastSyncId project { id } success",
+      selection: "lastSyncId success project { id name slugId url targetDate }",
     },
     effect: "write",
     summary:

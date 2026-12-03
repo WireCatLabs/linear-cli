@@ -11,7 +11,7 @@ export const SOURCE: Readonly<Record<string, unknown>> & {
   readonly kinds: readonly string[]
 } = {
   provider: "linear",
-  kinds: ["team", "user", "state", "label", "project", "sprint", "issue", "comment"],
+  kinds: ["team", "user", "state", "label", "project", "milestone", "sprint", "issue", "comment"],
   entities: {
     team: {
       list: {
@@ -62,7 +62,8 @@ export const SOURCE: Readonly<Record<string, unknown>> & {
           includeArchived: true,
           includeDisabled: true,
         },
-        selection: "nodes { id createdAt updatedAt archivedAt name email active } pageInfo { hasNextPage endCursor }",
+        selection:
+          "nodes { id createdAt updatedAt archivedAt name displayName email active } pageInfo { hasNextPage endCursor }",
       },
       changes: {
         operation: "users",
@@ -77,7 +78,8 @@ export const SOURCE: Readonly<Record<string, unknown>> & {
             },
           },
         },
-        selection: "nodes { id createdAt updatedAt archivedAt name email active } pageInfo { hasNextPage endCursor }",
+        selection:
+          "nodes { id createdAt updatedAt archivedAt name displayName email active } pageInfo { hasNextPage endCursor }",
         since: "iso",
       },
       ids: {
@@ -92,6 +94,7 @@ export const SOURCE: Readonly<Record<string, unknown>> & {
       map: {
         externalId: "id",
         name: "name",
+        handle: "displayName",
         email: "email",
         active: "active",
         createdAt: "createdAt",
@@ -193,7 +196,7 @@ export const SOURCE: Readonly<Record<string, unknown>> & {
           includeArchived: true,
         },
         selection:
-          "nodes { id createdAt updatedAt archivedAt name description url targetDate status { type } lead { id } teams { nodes { id } } } pageInfo { hasNextPage endCursor }",
+          "nodes { id createdAt updatedAt archivedAt name slugId description url targetDate status { type } lead { id } teams { nodes { id } } } pageInfo { hasNextPage endCursor }",
       },
       changes: {
         operation: "projects",
@@ -208,7 +211,7 @@ export const SOURCE: Readonly<Record<string, unknown>> & {
           },
         },
         selection:
-          "nodes { id createdAt updatedAt archivedAt name description url targetDate status { type } lead { id } teams { nodes { id } } } pageInfo { hasNextPage endCursor }",
+          "nodes { id createdAt updatedAt archivedAt name slugId description url targetDate status { type } lead { id } teams { nodes { id } } } pageInfo { hasNextPage endCursor }",
         since: "iso",
       },
       ids: {
@@ -222,6 +225,7 @@ export const SOURCE: Readonly<Record<string, unknown>> & {
       map: {
         externalId: "id",
         name: "name",
+        slug: "slugId",
         description: "description",
         status: "status.type",
         lead: "lead.id",
@@ -231,6 +235,51 @@ export const SOURCE: Readonly<Record<string, unknown>> & {
         },
         targetDate: "targetDate",
         url: "url",
+        createdAt: "createdAt",
+        updatedAt: "updatedAt",
+        archivedAt: "archivedAt",
+      },
+    },
+    milestone: {
+      list: {
+        operation: "projectMilestones",
+        variables: {
+          first: 100,
+          includeArchived: true,
+        },
+        selection:
+          "nodes { id createdAt updatedAt archivedAt name description targetDate project { id } } pageInfo { hasNextPage endCursor }",
+      },
+      changes: {
+        operation: "projectMilestones",
+        variables: {
+          first: 100,
+          includeArchived: true,
+          orderBy: "updatedAt",
+          filter: {
+            updatedAt: {
+              gte: "{since}",
+            },
+          },
+        },
+        selection:
+          "nodes { id createdAt updatedAt archivedAt name description targetDate project { id } } pageInfo { hasNextPage endCursor }",
+        since: "iso",
+      },
+      ids: {
+        operation: "projectMilestones",
+        variables: {
+          first: 100,
+          includeArchived: true,
+        },
+        selection: "nodes { id } pageInfo { hasNextPage endCursor }",
+      },
+      map: {
+        externalId: "id",
+        name: "name",
+        description: "description",
+        project: "project.id",
+        targetDate: "targetDate",
         createdAt: "createdAt",
         updatedAt: "updatedAt",
         archivedAt: "archivedAt",
@@ -292,7 +341,7 @@ export const SOURCE: Readonly<Record<string, unknown>> & {
           includeArchived: true,
         },
         selection:
-          "nodes { id createdAt updatedAt archivedAt identifier title description url priority dueDate completedAt canceledAt state { id } team { id } project { id } cycle { id } assignee { id } creator { id } parent { id } labels { nodes { id } } trashed branchName attachments { nodes { id url sourceType } } relations { nodes { id type relatedIssue { id } } } } pageInfo { hasNextPage endCursor }",
+          "nodes { id createdAt updatedAt archivedAt identifier title description url priority dueDate completedAt canceledAt state { id } team { id } project { id } projectMilestone { id } cycle { id } assignee { id } creator { id } parent { id } labels { nodes { id } } trashed branchName attachments { nodes { id url sourceType } } relations { nodes { id type relatedIssue { id } } } } pageInfo { hasNextPage endCursor }",
       },
       changes: {
         operation: "issues",
@@ -307,7 +356,7 @@ export const SOURCE: Readonly<Record<string, unknown>> & {
           },
         },
         selection:
-          "nodes { id createdAt updatedAt archivedAt identifier title description url priority dueDate completedAt canceledAt state { id } team { id } project { id } cycle { id } assignee { id } creator { id } parent { id } labels { nodes { id } } trashed branchName attachments { nodes { id url sourceType } } relations { nodes { id type relatedIssue { id } } } } pageInfo { hasNextPage endCursor }",
+          "nodes { id createdAt updatedAt archivedAt identifier title description url priority dueDate completedAt canceledAt state { id } team { id } project { id } projectMilestone { id } cycle { id } assignee { id } creator { id } parent { id } labels { nodes { id } } trashed branchName attachments { nodes { id url sourceType } } relations { nodes { id type relatedIssue { id } } } } pageInfo { hasNextPage endCursor }",
         since: "iso",
       },
       ids: {
@@ -326,6 +375,7 @@ export const SOURCE: Readonly<Record<string, unknown>> & {
         state: "state.id",
         team: "team.id",
         project: "project.id",
+        milestone: "projectMilestone.id",
         sprint: "cycle.id",
         assignee: "assignee.id",
         creator: "creator.id",
@@ -397,6 +447,19 @@ export const SOURCE: Readonly<Record<string, unknown>> & {
     },
     path: "id",
   },
+  identified: {
+    project: {
+      pattern: "^[A-Z]+-[A-Z0-9]+-\\d+$",
+      call: {
+        operation: "project",
+        variables: {
+          id: "{id}",
+        },
+        selection: "id",
+      },
+      path: "id",
+    },
+  },
   writes: {
     issue: {
       create: {
@@ -405,7 +468,7 @@ export const SOURCE: Readonly<Record<string, unknown>> & {
           input: "{values}",
         },
         selection:
-          "success issue { id createdAt updatedAt archivedAt identifier title description url priority dueDate completedAt canceledAt state { id } team { id } project { id } cycle { id } assignee { id } creator { id } parent { id } labels { nodes { id } } trashed }",
+          "success issue { id createdAt updatedAt archivedAt identifier title description url priority dueDate completedAt canceledAt state { id } team { id } project { id } projectMilestone { id } cycle { id } assignee { id } creator { id } parent { id } labels { nodes { id } } trashed }",
         items: "issue",
       },
       update: {
@@ -415,7 +478,7 @@ export const SOURCE: Readonly<Record<string, unknown>> & {
           input: "{values}",
         },
         selection:
-          "success issue { id createdAt updatedAt archivedAt identifier title description url priority dueDate completedAt canceledAt state { id } team { id } project { id } cycle { id } assignee { id } creator { id } parent { id } labels { nodes { id } } trashed }",
+          "success issue { id createdAt updatedAt archivedAt identifier title description url priority dueDate completedAt canceledAt state { id } team { id } project { id } projectMilestone { id } cycle { id } assignee { id } creator { id } parent { id } labels { nodes { id } } trashed }",
         items: "issue",
       },
       fields: {
@@ -440,8 +503,20 @@ export const SOURCE: Readonly<Record<string, unknown>> & {
         labels: {
           to: "labelIds",
         },
+        addLabels: {
+          to: "addedLabelIds",
+        },
+        removeLabels: {
+          to: "removedLabelIds",
+        },
         project: {
           to: "projectId",
+        },
+        milestone: {
+          to: "projectMilestoneId",
+        },
+        dueDate: {
+          to: "dueDate",
         },
         parent: {
           to: "parentId",
@@ -463,6 +538,31 @@ export const SOURCE: Readonly<Record<string, unknown>> & {
         },
         body: {
           to: "body",
+        },
+      },
+    },
+    milestone: {
+      create: {
+        operation: "projectMilestoneCreate",
+        variables: {
+          input: "{values}",
+        },
+        selection:
+          "success projectMilestone { id createdAt updatedAt archivedAt name description targetDate project { id } }",
+        items: "projectMilestone",
+      },
+      fields: {
+        name: {
+          to: "name",
+        },
+        description: {
+          to: "description",
+        },
+        project: {
+          to: "projectId",
+        },
+        targetDate: {
+          to: "targetDate",
         },
       },
     },
