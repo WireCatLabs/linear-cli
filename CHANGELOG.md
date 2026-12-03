@@ -2,6 +2,25 @@
 
 Notable changes to `@wirecat/linear-cli`. One section per version, newest first.
 
+## 0.8.4 — 03.12.2026
+
+### Fixed
+
+- **Built on @wirecat/cli-core 3.9.0** (was 3.8.10) and **@wirecat/cli-base 3.2.1** (was 3.1.7). Times in text output
+  now show in the computer's time zone with the offset, as `2026-01-15 00:30 +01:00`, instead of UTC with no mark.
+  A `--json` answer keeps every UTC field and adds `<field>_local` beside it, with the zone in `meta.timezone`.
+  `--compact` rows print the whole date with its year and offset. `linear --help` points agents to the skill first,
+  and `linear api --help` lists the API's groups instead of every command. The API skill reference of a big group is
+  split into numbered parts, such as `api-issue-1.md`.
+- **The skill's description sends every read and search to `wcat search all`**, even when the question names Linear;
+  `linear`'s own search and reads are the fallback when wcat is not installed. In a test, an agent picked a skill by
+  its description and never tried wcat.
+- **A shorter agent skill that matches the commands.** `skill show` prints the core, the typical flow and the common
+  mistakes in 3.4 KB. It says to search with `wcat search all` first and to use `linear`'s own search when wcat is
+  not installed. It no longer says that `issues list` fields take only ids: they take a name too, as
+  `issues list --help` says.
+- **`linear --help` lists what you can do** with linear, in seven lines.
+
 ## 0.8.3 — 01.12.2026
 
 ### Added
