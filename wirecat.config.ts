@@ -72,9 +72,13 @@ export default defineCli({
       project: {
         // A nested list with no size counts as 50 rows of Linear's complexity points; 50 a page stays well under the
         // 10,000 a query may cost. https://linear.app/developers/rate-limiting
-        ...kind("projects", "name slugId description url targetDate status { type } lead { id } teams { nodes { id } }", {
-          first: 50,
-        }),
+        ...kind(
+          "projects",
+          "name slugId description url targetDate status { type } lead { id } teams { nodes { id } }",
+          {
+            first: 50,
+          },
+        ),
         map: {
           externalId: "id",
           name: "name",

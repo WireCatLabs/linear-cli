@@ -38,11 +38,7 @@ export const permissions = commandPermissions({
   // Without the tracker's defaults a --dry-run would call issues.assign-others allowed while the write refuses it.
   defaults: { ...shared.defaults, ...TRACKER_WRITE_DEFAULTS },
   extra: [...shared.extra, ...TRACKER_WRITE_EXTRA_KEYS],
-  alsoChecks: (path) => [
-    ...trackerKeys(path),
-    ...(DOCUMENT_KEYS[path.join(" ")] ?? []),
-    ...shared.alsoChecks(path),
-  ],
+  alsoChecks: (path) => [...trackerKeys(path), ...(DOCUMENT_KEYS[path.join(" ")] ?? []), ...shared.alsoChecks(path)],
 })
 
 export const configuration: Configuration = settingsFor(IDENTITY, { permissions })

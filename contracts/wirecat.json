@@ -6123,6 +6123,30 @@
     },
     {
       "path": [
+        "documents",
+        "create"
+      ],
+      "summary": "make a Linear document in a project; the answer has its url",
+      "effects": {
+        "remote": "write",
+        "local": "write"
+      },
+      "permission": "documents.create"
+    },
+    {
+      "path": [
+        "documents",
+        "update"
+      ],
+      "summary": "change a Linear document; --text replaces its whole text",
+      "effects": {
+        "remote": "write",
+        "local": "write"
+      },
+      "permission": "documents.update"
+    },
+    {
+      "path": [
         "changes"
       ],
       "summary": "list the documents the sync added, changed, removed or brought back, newest…",
@@ -6575,7 +6599,7 @@
       ],
       "summary": "issues copied from the tracker, newest change first; run sync to bring them…",
       "effects": {
-        "remote": "none",
+        "remote": "read",
         "local": "read"
       },
       "permission": "issues.list",
@@ -6623,6 +6647,34 @@
     {
       "path": [
         "issues",
+        "comments",
+        "list"
+      ],
+      "summary": "an issue's comments, newest change first; an empty list means it has none in…",
+      "effects": {
+        "remote": "none",
+        "local": "read"
+      },
+      "permission": "issues.comments.list",
+      "entity": "tracker_comment"
+    },
+    {
+      "path": [
+        "issues",
+        "comments",
+        "create"
+      ],
+      "summary": "add a comment to an issue in the tracker, then store it",
+      "effects": {
+        "remote": "write",
+        "local": "write"
+      },
+      "permission": "issues.comments.create",
+      "entity": "tracker_write"
+    },
+    {
+      "path": [
+        "issues",
         "create"
       ],
       "summary": "make an issue in the tracker, then store the tracker's copy of it",
@@ -6648,17 +6700,29 @@
     },
     {
       "path": [
-        "issues",
-        "comments",
+        "milestones",
         "create"
       ],
-      "summary": "add a comment to an issue in the tracker, then store it",
+      "summary": "make a milestone in a project, then store the tracker's copy of it",
       "effects": {
         "remote": "write",
         "local": "write"
       },
-      "permission": "issues.comments.create",
+      "permission": "milestones.create",
       "entity": "tracker_write"
+    },
+    {
+      "path": [
+        "milestones",
+        "list"
+      ],
+      "summary": "milestones copied from the tracker, newest change first",
+      "effects": {
+        "remote": "none",
+        "local": "read"
+      },
+      "permission": "milestones.list",
+      "entity": "tracker_milestone"
     },
     {
       "path": [
@@ -7107,6 +7171,7 @@
         "updated_at",
         "deleted_at",
         "tags",
+        "author",
         "excerpt",
         "found_by"
       ]

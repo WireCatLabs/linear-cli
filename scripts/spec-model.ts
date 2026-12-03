@@ -1,10 +1,16 @@
 import { join } from "node:path"
 import { type ApiModel, adaptGraphql, readGraphql } from "@wirecat/cli-base/codegen"
+import type { TrackerManifest } from "@wirecat/cli-core"
 import config from "../wirecat.config.ts"
 
 const URL = "https://api.linear.app/graphql"
 
-const { issue, comment, milestone } = config.source.writes
+const writes = (config.source as TrackerManifest).writes
+const selection = (kind: "issue" | "comment" | "milestone", operation: "create" | "update"): string => {
+  const found = writes?.[kind]?.[operation]?.selection
+  if (!found) throw new Error(`wirecat.config.ts has no ${kind} ${operation} write`)
+  return found
+}
 const document = "success document { id title slugId url updatedAt project { id } }"
 const project = "success project { id name slugId url targetDate }"
 /**
@@ -12,11 +18,11 @@ const project = "success project { id name slugId url targetDate }"
  * next read shows the write. The default is the id alone.
  */
 const ANSWERS: Readonly<Record<string, string>> = {
-  issueCreate: issue.create.selection,
-  issueUpdate: issue.update.selection,
-  commentCreate: comment.create.selection,
-  projectMilestoneCreate: milestone.create.selection,
-  projectMilestoneUpdate: milestone.create.selection,
+  issueCreate: selection("issue", "create"),
+  issueUpdate: selection("issue", "update"),
+  commentCreate: selection("comment", "create"),
+  projectMilestoneCreate: selection("milestone", "create"),
+  projectMilestoneUpdate: selection("milestone", "create"),
   documentCreate: document,
   documentUpdate: document,
   projectCreate: project,
