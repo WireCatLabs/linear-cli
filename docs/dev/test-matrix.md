@@ -7,7 +7,7 @@ ran it · ⛔ not tested offline, with the reason and where it is checked instea
 Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 [TESTING.md](TESTING.md) for how, and for the states and failures that cut across commands.
 
-**2764 ✅ · 94 ⛔ · 0 ❌** — 587 commands, 2271 options.
+**2771 ✅ · 94 ⛔ · 0 ❌** — 588 commands, 2277 options.
 
 | Command | Option | | Note |
 |---|---|---|---|
@@ -2746,6 +2746,11 @@ Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 | `issues search` | `--page` | ✅ |  |
 | `issues assign` |  | ✅ |  |
 | `issues assign` | `--due` | ✅ |  |
+| `issues comments list` |  | ✅ |  |
+| `issues comments list` | `--limit` | ✅ |  |
+| `issues comments list` | `--page` | ✅ |  |
+| `issues comments create` |  | ✅ |  |
+| `issues comments create` | `--text` | ✅ |  |
 | `issues create` |  | ✅ |  |
 | `issues create` | `--title` | ✅ |  |
 | `issues create` | `--description` | ✅ |  |
@@ -2755,6 +2760,7 @@ Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 | `issues create` | `--status` | ✅ |  |
 | `issues create` | `--label` | ✅ |  |
 | `issues create` | `--project` | ✅ |  |
+| `issues create` | `--due` | ✅ |  |
 | `issues create` | `--parent` | ✅ |  |
 | `issues update` |  | ✅ |  |
 | `issues update` | `--title` | ✅ |  |
@@ -2765,9 +2771,10 @@ Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 | `issues update` | `--status` | ✅ |  |
 | `issues update` | `--label` | ✅ |  |
 | `issues update` | `--project` | ✅ |  |
+| `issues update` | `--due` | ✅ |  |
 | `issues update` | `--parent` | ✅ |  |
-| `issues comments create` |  | ✅ |  |
-| `issues comments create` | `--text` | ✅ |  |
+| `issues update` | `--add-label` | ✅ |  |
+| `issues update` | `--remove-label` | ✅ |  |
 | `projects list` |  | ✅ |  |
 | `projects list` | `--limit` | ✅ |  |
 | `projects list` | `--page` | ✅ |  |

@@ -63,6 +63,14 @@ it("a comment goes out as commentCreate through the api group's write path, and 
   )
   expect(sent.code, sent.err).toBe(0)
   expect(JSON.stringify(fake.calls)).toContain("commentCreate")
+  const comments = await runCli(
+    ["work", "issues", "comments", "list", String(ref), "--limit", "10", "--page", "1", "--json"],
+    { keyring, service: fake },
+  )
+  expect(comments.code, comments.err).toBe(0)
+  expect((comments.json() as { items: { kind: string }[] }).items).toEqual([
+    expect.objectContaining({ kind: "comment" }),
+  ])
   expect(fake.refusals).toEqual([])
 })
 
@@ -71,11 +79,12 @@ it("previews a create and an update with every field, naming the references the 
   const sent = fake.calls.length
   const fields = (verb: string) => [
     ...["--description", `Synthetic ${verb}`, "--team", "team-1", "--status", "state-1", "--priority", "high"],
-    ...["--label", "label-1", "--project", "project-1", "--parent", "", "--assignee", "user-1"],
+    ...["--label", "label-1", "--project", "project-1", "--parent", "", "--assignee", "user-1", "--due", "2026-12-10"],
   ]
   for (const args of [
     ["issues", "create", "--title", "Synthetic", ...fields("create")],
     ["issues", "update", "issue-1", "--title", "Synthetic", ...fields("update")],
+    ["issues", "update", "issue-1", "--add-label", "label-1", "--remove-label", "label-2"],
   ]) {
     const preview = await runCli(["ops", ...args, "--dry-run", "--json"], { keyring, service: fake })
     expect(preview.code, preview.err).toBe(0)
