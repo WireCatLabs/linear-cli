@@ -24,7 +24,7 @@ jobs:
       pack: ${{ inputs.pack || false }}
       bun-run: pnpm build && pnpm smoke:bun
       cli: true
-      bin: linear
+      bin: lnr
       platforms: ${{ inputs.pack || inputs.platforms || github.event_name == 'workflow_dispatch' }}
       platform-run: |
         node dist/bin/lnr.js commands --json >/dev/null
