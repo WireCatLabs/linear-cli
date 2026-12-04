@@ -60,7 +60,7 @@ const FIRST_SCREEN: FirstScreen = {
     { command: "issues comments create", does: "comment on an issue" },
     { command: "folders add linear:all", does: "copy project documents too, searchable with wcat" },
   ],
-  start: "linear personal session start",
+  start: "lnr personal session start",
 }
 
 export const definition = (): ProgramDefinition => ({

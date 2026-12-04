@@ -13,8 +13,8 @@ import { runCli, signedIn } from "./testing/harness.js"
 it("mcp serve offers search, read and write, and runs a command through the CLI", async () => {
   const mcp = await mcpOverStdio((streams) => run(["personal", "mcp", "serve"], { tty: false, ...streams }))
   try {
-    expect((await mcp.tools()).sort()).toEqual(["linear_read", "linear_tools_search", "linear_write"])
-    const doctor = await mcp.call("linear_read", { command: "doctor" })
+    expect((await mcp.tools()).sort()).toEqual(["lnr_read", "lnr_tools_search", "lnr_write"])
+    const doctor = await mcp.call("lnr_read", { command: "doctor" })
     expect(doctor.body).toMatchObject({ item: { version: IDENTITY.version } })
   } finally {
     expect(await mcp.close()).toBe(0)
@@ -47,7 +47,7 @@ it("mcp serve refuses a --permission that names no command, and a --profiles thi
 it("mcp config prints an entry that serves the named profile, or every profile only when told", async () => {
   const one = await runCli(["personal", "mcp", "config", "--permission", "api.list=deny", "--json"])
   const entry = one.json().item as { config: { mcpServers: Record<string, { args: string[] }> } }
-  expect(entry.config.mcpServers["linear-personal"]?.args.slice(-5)).toEqual([
+  expect(entry.config.mcpServers["lnr-personal"]?.args.slice(-5)).toEqual([
     "personal",
     "mcp",
     "serve",
@@ -78,7 +78,7 @@ it("a denied command is offered as unavailable and refused before any request (W
   const options: RunOptions & ServiceEnvironment = { tty: false, keyring: signedIn(), fetch: service.fetch }
   const mcp = await mcpOverStdio((streams) => run(["personal", "mcp", "serve"], { ...options, ...streams }))
   try {
-    const found = await mcp.call("linear_tools_search", { query: "api list" })
+    const found = await mcp.call("lnr_tools_search", { query: "api list" })
     expect(found.body).toMatchObject({
       items: expect.arrayContaining([
         expect.objectContaining({
@@ -87,7 +87,7 @@ it("a denied command is offered as unavailable and refused before any request (W
         }),
       ]),
     })
-    const listed = await mcp.call("linear_read", { command: "api list" })
+    const listed = await mcp.call("lnr_read", { command: "api list" })
     expect(listed.isError).toBe(true)
     expect(JSON.stringify(listed.body)).toContain("permission_error")
     expect(service.calls).toEqual([])

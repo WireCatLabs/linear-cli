@@ -23,7 +23,7 @@
       "required": ["command"],
       "type": "object"
     },
-    "name": "linear_read"
+    "name": "lnr_read"
   },
   {
     "annotations": {
@@ -45,7 +45,7 @@
       "required": [],
       "type": "object"
     },
-    "name": "linear_tools_search"
+    "name": "lnr_tools_search"
   },
   {
     "annotations": {
@@ -72,6 +72,6 @@
       "required": ["command"],
       "type": "object"
     },
-    "name": "linear_write"
+    "name": "lnr_write"
   }
 ]

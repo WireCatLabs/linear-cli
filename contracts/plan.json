@@ -1,6 +1,6 @@
 {
   "command": "node",
-  "args": ["../dist/bin/linear.js"],
+  "args": ["../dist/bin/lnr.js"],
   "cases": [
     {
       "id": "help",

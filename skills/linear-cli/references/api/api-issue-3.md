@@ -2,7 +2,7 @@
 
 # Linear API: issue, part 3
 
-## `linear api search-issues [options]`
+## `lnr api search-issues [options]`
 
 - What: Searches accessible issues using text matching and meaning. Results are ordered by relevance unless orderBy is supplied; use includeComments to search discussion text too. The issue filter narrows the retrieved candidates, so totalCount is not the final filtered count. Limited to 30 requests per minute.
 - Call: `query searchIssues`, effect: read

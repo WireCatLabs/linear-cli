@@ -15,7 +15,7 @@
 - `issue-vcs-branch-search`
 - `issues`
 
-## `linear api issue-search [options]`
+## `lnr api issue-search [options]`
 
 - What: \[DEPRECATED\] Search issues. This endpoint is deprecated and will be removed in the future – use \`searchIssues\` instead.
 - Call: `query issueSearch`, effect: read
@@ -36,7 +36,7 @@
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 | `--all` | no | read every page, as the API pages it |
 
-## `linear api issue-share [options]`
+## `lnr api issue-share [options]`
 
 - What: Shares an issue with a user who would not otherwise be able to access it. The viewer must have native access to the issue's full sub-issue tree and permission to share issues in the issue's team. Issues that inherit sharing from a parent issue cannot be shared directly.
 - Call: `mutation issueShare`, effect: write
@@ -49,7 +49,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api issue-subscribe [options]`
+## `lnr api issue-subscribe [options]`
 
 - What: Subscribes a user to issue updates. Omit both userId and userEmail to subscribe yourself, or provide one of them to choose another workspace user. Subscribing an existing subscriber leaves the subscription in place.
 - Call: `mutation issueSubscribe`, effect: write
@@ -63,7 +63,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api issue-title-suggestion-from-customer-request [options]`
+## `lnr api issue-title-suggestion-from-customer-request [options]`
 
 - What: Suggests an issue title based on a customer request message using AI summarization.
 - Call: `query issueTitleSuggestionFromCustomerRequest`, effect: read
@@ -75,7 +75,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api issue-unarchive [options]`
+## `lnr api issue-unarchive [options]`
 
 - What: Restores an archived issue and its sub-issues to normal issue lists. Automatic-archive markers are cleared, and a project association is removed if the project no longer includes the issue’s team.
 - Call: `mutation issueUnarchive`, effect: write
@@ -87,7 +87,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api issue-unshare [options]`
+## `lnr api issue-unshare [options]`
 
 - What: Stops sharing an issue with a user. The viewer must have native access to the issue's full sub-issue tree and permission to share issues in the issue's team. Issues that inherit sharing from a parent issue cannot be unshared directly.
 - Call: `mutation issueUnshare`, effect: write
@@ -100,7 +100,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api issue-unsubscribe [options]`
+## `lnr api issue-unsubscribe [options]`
 
 - What: Removes a user’s subscription to issue updates. Omit both userId and userEmail to unsubscribe yourself, or provide one of them to choose another workspace user.
 - Call: `mutation issueUnsubscribe`, effect: write
@@ -114,7 +114,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api issue-update [options]`
+## `lnr api issue-update [options]`
 
 - What: Updates an issue by UUID or human-readable identifier and returns its resulting values. Omitted fields keep their values; list inputs replace their existing lists unless an add/remove field is used. Changes can also trigger team workflow behavior, such as automatic cycle assignment.
 - Call: `mutation issueUpdate`, effect: write
@@ -127,7 +127,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api issue-vcs-branch-search [options]`
+## `lnr api issue-vcs-branch-search [options]`
 
 - What: Find an accessible issue referenced by a version-control branch name. Null if no issue matches.
 - Call: `query issueVcsBranchSearch`, effect: read
@@ -139,7 +139,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api issues [options]`
+## `lnr api issues [options]`
 
 - What: Lists issues you can access. Use filter to narrow the results by team, assignee, status, labels, project, or cycle, and cursor arguments to fetch subsequent pages. Archived issues are excluded unless includeArchived is true.
 - Call: `query issues`, effect: read

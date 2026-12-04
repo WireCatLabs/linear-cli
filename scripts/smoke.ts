@@ -1,5 +1,5 @@
 import assert from "node:assert/strict"
-import { execFileSync } from "node:child_process"
+import { execFileSync, spawnSync } from "node:child_process"
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join, resolve } from "node:path"
@@ -77,11 +77,11 @@ try {
     MESSAGING_STORE: join(temp, "never-owner.db"),
     WCLINEAR_NO_UPDATE_CHECK: "1",
   }
-  const bin = join(installed, "node_modules", name, "dist/bin/linear.js")
+  const bin = join(installed, "node_modules", name, "dist/bin/lnr.js")
   const run = (args: string[]) =>
     execFileSync(process.execPath, [bin, ...args], { cwd: temp, env, encoding: "utf8", timeout: 20000 })
   assert.equal(run(["--version"]).trim(), version)
-  assert.match(run(["--help"]), /Usage: linear/)
+  assert.match(run(["--help"]), /Usage: lnr/)
   const tree: unknown = JSON.parse(run(["commands", "--json"]))
   const names =
     isRecord(tree) && Array.isArray(tree.commands)
@@ -91,7 +91,17 @@ try {
     assert.ok(names.includes(root), `${root} is missing from the installed package`)
   assert.equal(JSON.parse(run(["doctor", "--json"])).item.version, version)
   assert.match(run(["skill", "show"]), /name: linear-cli/)
-  console.log(`installed ${name}@${version}: help, version, commands, doctor and skill answer offline`)
+  const old = spawnSync(process.execPath, [join(installed, "node_modules", name, "dist/bin/linear.js"), "--version"], {
+    cwd: temp,
+    env,
+    encoding: "utf8",
+    timeout: 20000,
+  })
+  assert.equal(old.stdout.trim(), version)
+  assert.match(old.stderr, /linear is now lnr/)
+  console.log(
+    `installed ${name}@${version}: help, version, commands, doctor and skill answer offline; linear warns and runs lnr`,
+  )
 } finally {
   rmSync(temp, { recursive: true, force: true })
 }

@@ -16,7 +16,7 @@
 - `attachment-link-intercom`
 - `attachment-link-jira-issue`
 
-## `linear api attachment [options]`
+## `lnr api attachment [options]`
 
 - What: An attachment by UUID or URL. A URL returns one matching attachment; use attachmentsForURL to retrieve all matches.
 - Call: `query attachment`, effect: read
@@ -28,7 +28,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api attachment-create [options]`
+## `lnr api attachment-create [options]`
 
 - What: Creates an attachment, or updates the existing attachment with the same URL on the same issue. This is useful for links and metadata managed by your integration. Use attachmentLinkURL or a service-specific link mutation when you want Linear to fetch integration metadata and apply its supported link behavior.
 - Call: `mutation attachmentCreate`, effect: write
@@ -40,7 +40,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api attachment-delete [options]`
+## `lnr api attachment-delete [options]`
 
 - What: Deletes the attachment record from its issue. This removes the link in Linear; it does not delete the external resource.
 - Call: `mutation attachmentDelete`, effect: destructive
@@ -53,7 +53,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api attachment-issue [options]`
+## `lnr api attachment-issue [options]`
 
 - What: The issue linked to an attachment. Deprecated; use attachmentsForURL and select each attachment’s issue.
 - Call: `query attachmentIssue`, effect: read, deprecated
@@ -65,7 +65,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api attachment-link-discord [options]`
+## `lnr api attachment-link-discord [options]`
 
 - What: Link a Discord message to an issue. Requires a connected Discord integration.
 - Call: `mutation attachmentLinkDiscord`, effect: write
@@ -84,7 +84,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api attachment-link-front [options]`
+## `lnr api attachment-link-front [options]`
 
 - What: Link a Front conversation to an issue. Requires a connected Front integration.
 - Call: `mutation attachmentLinkFront`, effect: write
@@ -101,7 +101,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api attachment-link-git-hub-issue [options]`
+## `lnr api attachment-link-git-hub-issue [options]`
 
 - What: Link a GitHub issue to a Linear issue. Uses the matching GitHub integration and sync mapping when available; may fall back to a URL attachment.
 - Call: `mutation attachmentLinkGitHubIssue`, effect: write
@@ -118,7 +118,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api attachment-link-git-hub-pr [options]`
+## `lnr api attachment-link-git-hub-pr [options]`
 
 - What: Link a GitHub pull request to an issue. Uses the matching GitHub integration when available; may fall back to a URL attachment.
 - Call: `mutation attachmentLinkGitHubPR`, effect: write
@@ -136,7 +136,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api attachment-link-git-lab-mr [options]`
+## `lnr api attachment-link-git-lab-mr [options]`
 
 - What: Links a GitLab merge request to an issue. Supply the merge-request URL, number, and full project path including any groups. Linear uses a matching integration when available and otherwise creates a basic URL attachment.
 - Call: `mutation attachmentLinkGitLabMR`, effect: write
@@ -155,7 +155,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api attachment-link-intercom [options]`
+## `lnr api attachment-link-intercom [options]`
 
 - What: Link an Intercom conversation to an issue. Requires a connected Intercom integration.
 - Call: `mutation attachmentLinkIntercom`, effect: write
@@ -173,7 +173,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api attachment-link-jira-issue [options]`
+## `lnr api attachment-link-jira-issue [options]`
 
 - What: Links a Jira issue to a Linear issue. The URL selects a connected Jira site; if it identifies no connected site, Linear uses the workspace’s sole Jira integration. With multiple Jira integrations, provide a URL for the intended site.
 - Call: `mutation attachmentLinkJiraIssue`, effect: write

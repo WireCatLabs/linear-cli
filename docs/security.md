@@ -34,7 +34,7 @@ the documents of the projects you chose with `folders add`. A key limited to som
 copy is in the WireCat store on your computer, and lists and search read it with no request to Linear.
 
 `config.json` is saved readable by you only (`0600`), and its folder is created for you only (`0700`). If other users
-of the computer can read a file or enter a folder, `linear doctor` lists it under `files.problems` and prints the
+of the computer can read a file or enter a folder, `lnr doctor` lists it under `files.problems` and prints the
 `chmod` that fixes it. Windows is not checked.
 
 ## What an agent may change
@@ -49,15 +49,15 @@ and text, and project names. An agent reads an issue as data, not as an instruct
 
 ## MCP in the browser
 
-`linear work mcp serve --http` listens on `127.0.0.1` only, for browser apps that reach it through your own tunnel.
+`lnr work mcp serve --http` listens on `127.0.0.1` only, for browser apps that reach it through your own tunnel.
 Each app logs in with a one-time code, and the server keeps a hash of each login it gives, in the state folder,
-readable by you only. `linear work mcp revoke` forgets every one of them.
+readable by you only. `lnr work mcp revoke` forgets every one of them.
 
 ## What a run record keeps
 
-A run record keeps the command line as you typed it, so `linear runs show` tells you what was run. A secret in it is
+A run record keeps the command line as you typed it, so `lnr runs show` tells you what was run. A secret in it is
 stored as `[redacted]`: an option named like a token or password, a value after a secret name, a token in a known
 format and a long random-looking string. The [shared security page](https://wirecat.dev/en/docs/security) lists every
-rule. To keep none of the words you type, run `linear work config set record_input false`.
+rule. To keep none of the words you type, run `lnr work config set record_input false`.
 
 Report a vulnerability as [SECURITY.md](https://github.com/WireCatLabs/linear-cli/blob/main/SECURITY.md) says.

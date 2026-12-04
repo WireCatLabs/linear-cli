@@ -1,17 +1,5 @@
 #!/usr/bin/env node
-import { enableCompileCache } from "node:module"
-import { catchCrashes } from "@wirecat/cli-base"
-import { wcatStart } from "@wirecat/cli-base/wcat/start"
-import { DESKTOP } from "../identity.js"
-
-enableCompileCache()
-// Stopped only on success: a try/finally would remove the handler before a thrown start reached it.
-const stopCatching = catchCrashes({ cli: DESKTOP.command, interactive: process.stdout.isTTY === true })
-const wcat = await wcatStart(DESKTOP)
-if (wcat.code !== undefined) {
-  process.exitCode = wcat.code
-} else {
-  const { run } = await import("../program.js")
-  process.exitCode = await run(process.argv.slice(2))
-}
-stopCatching()
+// A file of its own, not a shell alias: npm's Windows shim runs node on the bin's target, so only a separate target
+// can tell the old name from the new one.
+process.stderr.write("linear is now lnr: the linear command goes away in the next minor release. Run lnr instead.\n")
+await import("./lnr.js")

@@ -7,6 +7,7 @@ import {
   recalledAccount,
   serviceApiCall,
   serviceApiWriter,
+  storeKeyOf,
   TRACKER_WRITES,
   type TrackerRun,
   trackerApiReferences,
@@ -31,6 +32,7 @@ const openStore = async (env: NodeJS.ProcessEnv, { readOnly = false } = {}): Pro
     path: storePath(env),
     env,
     command: IDENTITY.command,
+    storeKey: storeKeyOf(IDENTITY),
     version: IDENTITY.version,
     ...(readOnly ? { readOnly } : {}),
   })

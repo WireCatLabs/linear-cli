@@ -19,7 +19,7 @@
 - `issue-remove-label`
 - `issue-repository-suggestions`
 
-## `linear api issue [options]`
+## `lnr api issue [options]`
 
 - What: Finds an issue by UUID or a human-readable identifier such as ENG-123. Archived issues can also be returned. The query fails if the issue does not exist or you cannot access it.
 - Call: `query issue`, effect: read
@@ -31,7 +31,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api issue-add-label [options]`
+## `lnr api issue-add-label [options]`
 
 - What: Add a label without replacing the issue’s existing labels. The label must be available to the issue’s team.
 - Call: `mutation issueAddLabel`, effect: write
@@ -44,7 +44,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api issue-archive [options]`
+## `lnr api issue-archive [options]`
 
 - What: Archives an issue and its sub-issues, keeping their data available for later restoration. Archived issues are excluded from normal issue lists. Pass trash only when you want the deletion grace period to apply instead.
 - Call: `mutation issueArchive`, effect: destructive
@@ -58,7 +58,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api issue-batch-create [options]`
+## `lnr api issue-batch-create [options]`
 
 - What: Creates one to 50 issues in a single batch. If any creation fails, none of the issues in the batch are saved. Put parent inputs before their sub-issues and supply parent UUIDs to connect issues created in the same batch.
 - Call: `mutation issueBatchCreate`, effect: write
@@ -70,7 +70,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api issue-batch-update [options]`
+## `lnr api issue-batch-update [options]`
 
 - What: Applies the same update input to one to 50 issues. The batch runs as one transaction, so a failed update rolls back the other updates. Use the returned issues to read the resulting values.
 - Call: `mutation issueBatchUpdate`, effect: write
@@ -83,7 +83,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api issue-create [options]`
+## `lnr api issue-create [options]`
 
 - What: Creates an issue in the chosen team and returns it with its assigned identifier. You can supply a template to populate defaults and create any sub-issues it defines. Team settings and automation may set values such as the initial status, assignee, and cycle.
 - Call: `mutation issueCreate`, effect: write
@@ -95,7 +95,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api issue-delete [options]`
+## `lnr api issue-delete [options]`
 
 - What: Moves an issue to the trash and trashes its unarchived sub-issues that you can access. Trashed issues can be restored during the 30-day grace period; permanentlyDelete skips that period and requires workspace entity-management permission.
 - Call: `mutation issueDelete`, effect: destructive
@@ -109,7 +109,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api issue-external-sync-disable [options]`
+## `lnr api issue-external-sync-disable [options]`
 
 - What: Stop syncing an issue with the Jira or GitHub integration identified by its sync attachment.
 - Call: `mutation issueExternalSyncDisable`, effect: write
@@ -121,7 +121,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api issue-figma-file-key-search [options]`
+## `lnr api issue-figma-file-key-search [options]`
 
 - What: Find issues that are related to a given Figma file key.
 - Call: `query issueFigmaFileKeySearch`, effect: read
@@ -141,7 +141,7 @@
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 | `--all` | no | read every page, as the API pages it |
 
-## `linear api issue-filter-suggestion [options]`
+## `lnr api issue-filter-suggestion [options]`
 
 - What: Suggests filters for an issue view based on a text prompt.
 - Call: `query issueFilterSuggestion`, effect: read
@@ -155,12 +155,12 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api issue-priority-values`
+## `lnr api issue-priority-values`
 
 - What: Issue priority values and corresponding labels.
 - Call: `query issuePriorityValues`, effect: read
 
-## `linear api issue-reminder [options]`
+## `lnr api issue-reminder [options]`
 
 - What: Creates a reminder notification for you at reminderAt. The time must be in the future, and existing reminders for this issue are replaced. The payload returns success without an issue object.
 - Call: `mutation issueReminder`, effect: write
@@ -173,7 +173,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api issue-remove-label [options]`
+## `lnr api issue-remove-label [options]`
 
 - What: Remove one label while keeping the issue’s other labels.
 - Call: `mutation issueRemoveLabel`, effect: write
@@ -186,7 +186,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api issue-repository-suggestions [options]`
+## `lnr api issue-repository-suggestions [options]`
 
 - What: Returns code repositories that are most likely to be relevant for implementing an issue.
 - Call: `query issueRepositorySuggestions`, effect: read

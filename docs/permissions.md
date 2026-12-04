@@ -1,6 +1,6 @@
 # Permissions
 
-Let an AI agent work with your Linear issues through `linear` and keep the say over what it changes. A key with
+Let an AI agent work with your Linear issues through `lnr` and keep the say over what it changes. A key with
 **Write** access can change whatever your Linear user can, so without your own limits an agent could do the same.
 
 For each profile, the name you gave one Linear sign-in, you decide what an agent may only read, what asks you first
@@ -8,7 +8,7 @@ and what goes ahead. You can keep every write away from an agent with one line, 
 whatever the settings say.
 
 Each command has a permission key, its name such as `issues.update` or `api.issue-delete`, or a group such as `api`,
-where the longer key wins. Each key has a level: `deny`, `readonly`, `ask` or `allow`. `linear work config set` sets
+where the longer key wins. Each key has a level: `deny`, `readonly`, `ask` or `allow`. `lnr work config set` sets
 them, and `--dry-run` shows which keys a command checks.
 
 **On this page:**
@@ -29,9 +29,9 @@ them, and `--dry-run` shows which keys a command checks.
 | `allow` | The command runs without a question. |
 
 ```sh
-linear work config set permissions.api readonly        # every api operation reads, none writes
-linear work config set permissions.issues.update deny  # no changes to issues on this profile
-linear work config show                                # each key with its level and where it came from
+lnr work config set permissions.api readonly        # every api operation reads, none writes
+lnr work config set permissions.issues.update deny  # no changes to issues on this profile
+lnr work config show                                # each key with its level and where it came from
 ```
 
 A refusal is `permission_error` (exit code 5) and names the key. It does not mean the sign-in is broken.
@@ -57,16 +57,16 @@ and `issues assign` and `folders add` change only this computer.
 `--dry-run` names each key a command checks, with its level, and sends nothing:
 
 ```sh
-linear work issues update ENG-12 --assignee anna@example.com --dry-run
+lnr work issues update ENG-12 --assignee anna@example.com --dry-run
 ```
 
 Any of these keeps writes yours:
 
 - **A Read key.** Make the Linear key with **Read** access only, as [install](installation.md) shows. Linear itself then
   refuses every write.
-- **`api` at `readonly`.** `linear work config set permissions.api readonly`. Every read still works, and every write
+- **`api` at `readonly`.** `lnr work config set permissions.api readonly`. Every read still works, and every write
   is refused: the issue commands send through the same operations.
-- **No deletes.** `linear work config set permissions.linear.delete deny` stops every delete and leaves other writes as
+- **No deletes.** `lnr work config set permissions.linear.delete deny` stops every delete and leaves other writes as
   they are.
 
 ## Agents and MCP

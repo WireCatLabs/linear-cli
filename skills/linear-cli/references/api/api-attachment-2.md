@@ -14,7 +14,7 @@
 - `attachments`
 - `attachments-for-url`
 
-## `linear api attachment-link-salesforce [options]`
+## `lnr api attachment-link-salesforce [options]`
 
 - What: Link a Salesforce case to an issue. Requires a connected Salesforce integration and a valid case URL.
 - Call: `mutation attachmentLinkSalesforce`, effect: write
@@ -31,7 +31,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api attachment-link-slack [options]`
+## `lnr api attachment-link-slack [options]`
 
 - What: Link an existing Slack message to an issue. This creates a rich attachment using the workspace's Slack integration.
 - Call: `mutation attachmentLinkSlack`, effect: write
@@ -49,7 +49,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api attachment-link-url [options]`
+## `lnr api attachment-link-url [options]`
 
 - What: Links a URL to an issue and, when recognized, uses the workspace’s matching integration to fetch richer details. Supported integrations can add behaviors such as status updates. If no matching integration can enrich the link, Linear creates a basic URL attachment.
 - Call: `mutation attachmentLinkURL`, effect: write
@@ -66,7 +66,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api attachment-link-zendesk [options]`
+## `lnr api attachment-link-zendesk [options]`
 
 - What: Link a Zendesk ticket to an issue. Requires a connected Zendesk integration.
 - Call: `mutation attachmentLinkZendesk`, effect: write
@@ -84,7 +84,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api attachment-sources [options]`
+## `lnr api attachment-sources [options]`
 
 - What: Lists distinct sources on accessible, non-archived issue attachments. API and OAuth attachment sources are grouped by URL domain; other sources are grouped by type. Each group includes the oldest attachment's source metadata. Results may be cached for up to one hour.
 - Call: `query attachmentSources`, effect: read
@@ -96,7 +96,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api attachment-sync-to-slack [options]`
+## `lnr api attachment-sync-to-slack [options]`
 
 - What: Sync an existing Slack attachment with an issue comment thread and import existing replies. Requires a connected Slack integration whose bot can post in the channel; the Slack thread cannot already be synced elsewhere.
 - Call: `mutation attachmentSyncToSlack`, effect: write
@@ -108,7 +108,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api attachment-update [options]`
+## `lnr api attachment-update [options]`
 
 - What: Updates an existing attachment’s title, subtitle, metadata, or icon. title is required even when changing another field, and metadata replaces the full stored object. This mutation does not move the attachment or change its URL.
 - Call: `mutation attachmentUpdate`, effect: write
@@ -121,7 +121,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api attachments [options]`
+## `lnr api attachments [options]`
 
 - What: Issue attachments the caller can access, with cursor pagination. Use attachmentsForURL to look up a resource URL.
 - Call: `query attachments`, effect: read
@@ -141,7 +141,7 @@
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 | `--all` | no | read every page, as the API pages it |
 
-## `linear api attachments-for-url [options]`
+## `lnr api attachments-for-url [options]`
 
 - What: Finds the attachments for a resource URL across issues you can access. A URL can appear on several issues, so use this connection and select each attachment’s issue to find all linked issues.
 - Call: `query attachmentsForURL`, effect: read

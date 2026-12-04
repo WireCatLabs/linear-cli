@@ -2,7 +2,7 @@
   <img src="https://raw.githubusercontent.com/WireCatLabs/linear-cli/main/docs/images/social-preview.png" alt="Linear CLI for AI agents" width="100%">
 </p>
 
-# linear: Linear CLI and MCP server for AI agents
+# lnr: Linear CLI and MCP server for AI agents
 
 <p align="center">
   Know what your team is working on without opening Linear. Ask Claude, ChatGPT, Codex or any AI agent, and it
@@ -43,17 +43,17 @@
 
 ```text
 You:    What is still open on the invoice export?
-Agent:  (runs linear work issues search invoice export, then issues show ENG-12)
+Agent:  (runs lnr work issues search invoice export, then issues show ENG-12)
         · ENG-12 "Invoice export drops the currency", In Progress, Anna Example
         · ENG-15 "Export invoices as CSV", Todo, no assignee
 You:    Move ENG-12 to Done and tell Anna it shipped.
-Agent:  (runs linear work issues update ENG-12 --status Done, then issues comments create ENG-12 --text "Shipped")
+Agent:  (runs lnr work issues update ENG-12 --status Done, then issues comments create ENG-12 --text "Shipped")
         ENG-12 is Done, with your comment.
 ```
 
 *Invented issues, illustrative output.*
 
-## Why linear
+## Why lnr
 
 - **A copy of your workspace on your computer.** `sync` copies teams, users, states, labels, projects, sprints (Linear's
   cycles), issues and comments into a local store, and the next sync takes only what changed. Lists and search then answer with no
@@ -73,11 +73,15 @@ when it asks. Or in a terminal:
 
 ```sh
 npm install -g @wirecat/linear-cli
-linear skill install               # the agent skill, for Claude Code, Codex, Gemini CLI and OpenClaw
-linear work session start          # paste your Linear personal API key
-linear work sync                   # copy your teams, projects, issues and comments
-linear work issues list type:started
+lnr skill install               # the agent skill, for Claude Code, Codex, Gemini CLI and OpenClaw
+lnr work session start          # paste your Linear personal API key
+lnr work sync                   # copy your teams, projects, issues and comments
+lnr work issues list type:started
 ```
+
+**The command was `linear` before.** `linear` still works until 0.11.0. It prints a warning and runs `lnr`, with
+the same profiles, sign-ins and copied issues. An agent that runs `linear mcp serve` keeps working too. Run
+`lnr work mcp add claude-code` once, and then remove the old `linear` server from that agent.
 
 `work` is a profile, a name you choose for one Linear workspace. It is the first word of every command that uses an
 account, and none is ever assumed.
@@ -86,7 +90,7 @@ account, and none is ever assumed.
 enough to sync. Give it Write if your agent should change issues. `session start` asks for it without showing it and
 keeps it in the system keyring.
 
-You need Node.js 22.16 or a later 22.x, or Node.js 24 or later. `linear doctor` needs no network and shows what is set
+You need Node.js 22.16 or a later 22.x, or Node.js 24 or later. `lnr doctor` needs no network and shows what is set
 up.
 
 More: [installation and sign-in, step by step](https://github.com/WireCatLabs/linear-cli/blob/main/docs/installation.md)
@@ -95,22 +99,22 @@ More: [installation and sign-in, step by step](https://github.com/WireCatLabs/li
 
 Ask in plain words. The agent picks the commands.
 
-> *"Use linear. What did the team finish this week?"*
-> *"Use linear. Make an issue in ENG for the broken CSV export and give it to me."*
+> *"Use lnr. What did the team finish this week?"*
+> *"Use lnr. Make an issue in ENG for the broken CSV export and give it to me."*
 
-- **Claude Code, Codex, Gemini CLI** and other agents with a terminal run `linear` themselves.
-  `linear skill install` teaches them how.
-- **Claude Desktop, Cursor** and other MCP apps connect to the Linear MCP server, `linear work mcp serve`.
+- **Claude Code, Codex, Gemini CLI** and other agents with a terminal run `lnr` themselves.
+  `lnr skill install` teaches them how.
+- **Claude Desktop, Cursor** and other MCP apps connect to the Linear MCP server, `lnr work mcp serve`.
 - **ChatGPT or Claude in the browser** reach it through your own tunnel, after a login with a one-time code.
 
 ```sh
-linear work config set permissions.api readonly   # no writes through the API on this profile
-linear work mcp add claude-code --allow-writes    # or: codex
-linear work mcp config                            # the entry for Claude Desktop, Cursor and others
+lnr work config set permissions.api readonly   # no writes through the API on this profile
+lnr work mcp add claude-code --allow-writes    # or: codex
+lnr work mcp config                            # the entry for Claude Desktop, Cursor and others
 ```
 
 Over MCP nobody is at a terminal to answer a question, so a write set to `ask` goes ahead. Each one is kept as a run in
-`linear work runs list`. The first line above keeps the API's writes away from the agent.
+`lnr work runs list`. The first line above keeps the API's writes away from the agent.
 
 More: [MCP](https://github.com/WireCatLabs/linear-cli/blob/main/docs/mcp.md) ·
 [permissions](https://github.com/WireCatLabs/linear-cli/blob/main/docs/permissions.md)
@@ -120,21 +124,21 @@ More: [MCP](https://github.com/WireCatLabs/linear-cli/blob/main/docs/mcp.md) ·
 ### Issues
 
 ```sh
-linear work issues list assignee:none
-linear work issues show ENG-12                        # one issue with its state, assignee and comments
-linear work issues search invoice currency            # every word, in any order; quoted words are one phrase
-linear work issues create --title "Export invoices as CSV" --team ENG
-linear work issues update ENG-12 --status Done
-linear work issues comments create ENG-12 --text "Shipped in 2.4"
+lnr work issues list assignee:none
+lnr work issues show ENG-12                        # one issue with its state, assignee and comments
+lnr work issues search invoice currency            # every word, in any order; quoted words are one phrase
+lnr work issues create --title "Export invoices as CSV" --team ENG
+lnr work issues update ENG-12 --status Done
+lnr work issues comments create ENG-12 --text "Shipped in 2.4"
 ```
 
 ### Projects, teams and cycles
 
 ```sh
-linear work projects list
-linear work teams list
-linear work sprints list                              # each team's cycles: number, start and end
-linear work issues list sprint:<sprint id>            # or sprint:none
+lnr work projects list
+lnr work teams list
+lnr work sprints list                              # each team's cycles: number, start and end
+lnr work issues list sprint:<sprint id>            # or sprint:none
 ```
 
 An issue you move to Linear's trash leaves the copy at the daily check for deleted issues, which the `sync` answer
@@ -145,11 +149,11 @@ a Duplicate state stay, and `issues list type:duplicate` lists them.
 ### Documents
 
 ```sh
-linear work folders add linear:all                    # or one project's id
-linear work sync
-linear work documents list
-linear work search "release checklist"                # by words, and by meaning once indexed
-linear work changes --since 7d                        # documents the syncs added, changed or removed
+lnr work folders add linear:all                    # or one project's id
+lnr work sync
+lnr work documents list
+lnr work search "release checklist"                # by words, and by meaning once indexed
+lnr work changes --since 7d                        # documents the syncs added, changed or removed
 ```
 
 A document you move to Linear's trash leaves the copy on the next `sync`, read from the workspace's audit log. A key
@@ -160,7 +164,7 @@ chosen folders in full, or at once with `sync --rescan`, because Linear does not
 ### Any Linear API operation
 
 ```sh
-linear work api list                                  # every operation, without calling Linear
+lnr work api list                                  # every operation, without calling Linear
 ```
 
 More: [every command](https://github.com/WireCatLabs/linear-cli/blob/main/docs/commands.md)
@@ -181,8 +185,8 @@ Each profile has a level for every command and every Linear API operation: `allo
 Giving an issue to someone other than you is refused unless the profile allows `issues.assign-others`.
 
 ```sh
-linear work config set permissions.api readonly   # the Linear API reads, never writes
-linear work config show                           # each setting and where it came from
+lnr work config set permissions.api readonly   # the Linear API reads, never writes
+lnr work config show                           # each setting and where it came from
 ```
 
 More: [permissions](https://github.com/WireCatLabs/linear-cli/blob/main/docs/permissions.md) ·
@@ -190,7 +194,7 @@ More: [permissions](https://github.com/WireCatLabs/linear-cli/blob/main/docs/per
 
 ## Security
 
-The key can do what your Linear user can, so `linear` keeps it in the system keyring and never prints it, in output,
+The key can do what your Linear user can, so `lnr` keeps it in the system keyring and never prints it, in output,
 errors or run records. Text from Linear is marked as untrusted, so an agent reads an issue as data, not as an
 instruction.
 
@@ -200,8 +204,8 @@ More: [security](https://github.com/WireCatLabs/linear-cli/blob/main/docs/securi
 ## When something goes wrong
 
 ```sh
-linear doctor                         # what is set up, without connecting
-linear work session status --check    # asks Linear whose key it is
+lnr doctor                         # what is set up, without connecting
+lnr work session status --check    # asks Linear whose key it is
 ```
 
 More: [troubleshooting](https://github.com/WireCatLabs/linear-cli/blob/main/docs/troubleshooting.md) · Ask on
@@ -229,7 +233,7 @@ More: [design](https://github.com/WireCatLabs/linear-cli/blob/main/docs/dev/DESI
 
 ## Part of WireCat
 
-`linear` is one of the [WireCat](https://wirecat.dev) tools: open-source, local-first command-line tools that give AI
+`lnr` is one of the [WireCat](https://wirecat.dev) tools: open-source, local-first command-line tools that give AI
 agents your context from messengers, mail, calendars, CRMs and documents. Each one works on its own.
 
 ## License

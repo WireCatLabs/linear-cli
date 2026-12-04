@@ -20,7 +20,7 @@
 - `integration-loom`
 - `integration-microsoft-personal-connect`
 
-## `linear api integration-github-remove-code-access [options]`
+## `lnr api integration-github-remove-code-access [options]`
 
 - What: Removes repository code access from a GitHub connection. Check action in the response: Done means the change is complete, while InstallBasicApp means you need to finish installing the basic GitHub App before setup is complete.
 - Call: `mutation integrationGithubRemoveCodeAccess`, effect: write
@@ -32,7 +32,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api integration-gitlab-connect [options]`
+## `lnr api integration-gitlab-connect [options]`
 
 - What: Connects a GitLab instance after checking its access token. Configure the GitLab webhook with the returned webhookSecret after a successful response. Only one GitLab connection is allowed per workspace. Token or connectivity failures return success=false and diagnostic error fields instead of creating a connection.
 - Call: `mutation integrationGitlabConnect`, effect: write
@@ -48,7 +48,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api integration-gitlab-rotate [options]`
+## `lnr api integration-gitlab-rotate [options]`
 
 - What: Rotates the GitLab token, revoking the previous token and saving its replacement.
 - Call: `mutation integrationGitlabRotate`, effect: write
@@ -60,7 +60,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api integration-gitlab-test-connection [options]`
+## `lnr api integration-gitlab-test-connection [options]`
 
 - What: Tests the stored access token against a self-hosted GitLab instance, using the validation project when one is configured. A successful check clears the connection's authentication and transient failure state. On failure, inspect success and the error fields for provider or proxy diagnostics. This mutation does not support the GitLab.com OAuth connection.
 - Call: `mutation integrationGitlabTestConnection`, effect: write
@@ -72,7 +72,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api integration-gitlab-update-rotation-settings [options]`
+## `lnr api integration-gitlab-update-rotation-settings [options]`
 
 - What: Enables or disables automatic self-rotation of the GitLab token.
 - Call: `mutation integrationGitlabUpdateRotationSettings`, effect: write
@@ -85,7 +85,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api integration-gitlab-update-token [options]`
+## `lnr api integration-gitlab-update-token [options]`
 
 - What: Replaces a GitLab integration's access token after validating the replacement against its existing host and validation project. The connection and webhook stay in place. Supply readonly and expiresAt when the instance cannot report that token information.
 - Call: `mutation integrationGitlabUpdateToken`, effect: write
@@ -100,7 +100,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api integration-gong [options]`
+## `lnr api integration-gong [options]`
 
 - What: Connects Gong using an OAuth authorization code and its redirect URI. Requires the workspace's Gong integration plan feature and integration-creation permission. The workspace cannot already have an active Gong connection.
 - Call: `mutation integrationGong`, effect: write
@@ -113,7 +113,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api integration-google-sheets [options]`
+## `lnr api integration-google-sheets [options]`
 
 - What: Connects Google Sheets using an OAuth grant that includes both access and refresh tokens. The workspace can have one active Google Sheets connection. This call saves the connection; use refreshGoogleSheetsData to request an export refresh.
 - Call: `mutation integrationGoogleSheets`, effect: write
@@ -125,7 +125,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api integration-has-scopes [options]`
+## `lnr api integration-has-scopes [options]`
 
 - What: Checks whether an active integration has every requested OAuth scope recorded on its connection. Use missingScopes to decide whether to request another authorization grant. This does not contact the provider or verify that the current token still works.
 - Call: `query integrationHasScopes`, effect: read
@@ -138,7 +138,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api integration-intercom [options]`
+## `lnr api integration-intercom [options]`
 
 - What: Connects an Intercom workspace using an OAuth code and the redirect URI used during authorization. The workspace needs access to the support integration plan feature. Reconnecting the same Intercom workspace refreshes credentials and keeps its settings; disconnect first to switch to a different Intercom workspace. An Intercom workspace cannot be connected to another Linear workspace at the same time.
 - Call: `mutation integrationIntercom`, effect: write
@@ -152,13 +152,13 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api integration-intercom-delete`
+## `lnr api integration-intercom-delete`
 
 - What: Uninstalls the Intercom connection and removes its Linear record. It also completes local cleanup when access was already revoked in Intercom. Calling this after the Linear connection has been removed returns an error.
 - Call: `mutation integrationIntercomDelete`, effect: destructive
 - Permission keys: `linear.delete`
 
-## `linear api integration-intercom-settings-update [options]`
+## `lnr api integration-intercom-settings-update [options]`
 
 - What: \[DEPRECATED\] Updates settings on the Intercom integration.
 - Call: `mutation integrationIntercomSettingsUpdate`, effect: write, deprecated
@@ -170,7 +170,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api integration-jira-personal [options]`
+## `lnr api integration-jira-personal [options]`
 
 - What: Links your Jira account to an existing workspace Jira integration. Supply either the OAuth authorization code for Jira Cloud or a personal access token for Jira Server. When the workspace has more than one possible Jira connection, supply workspaceIntegrationId to choose which one to link.
 - Call: `mutation integrationJiraPersonal`, effect: write
@@ -184,12 +184,12 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api integration-loom`
+## `lnr api integration-loom`
 
 - What: Enables Loom integration for the workspace.
 - Call: `mutation integrationLoom`, effect: write, deprecated
 
-## `linear api integration-microsoft-personal-connect [options]`
+## `lnr api integration-microsoft-personal-connect [options]`
 
 - What: Links your Microsoft account to Linear. Its tenant must already be connected through a workspace Microsoft Teams integration. Reconnecting the same account refreshes credentials when the existing personal connection has an authentication error; otherwise, disconnect the existing personal connection before linking another account.
 - Call: `mutation integrationMicrosoftPersonalConnect`, effect: write

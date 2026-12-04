@@ -7,7 +7,9 @@ export const SERVICE = "Linear"
 export const PACKAGE = "@wirecat/linear-cli"
 
 export const IDENTITY: AppIdentity = {
-  command: "linear",
+  command: "lnr",
+  // The store, profiles and timers keep the old key, so the rename leaves every copied issue and sign-in in place.
+  storeKey: "linear",
   appName: "linear-cli",
   envPrefix: "WCLINEAR",
   description: "Linear issues, projects and comments, copied into the local store for you and your agent",
