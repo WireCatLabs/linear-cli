@@ -14,8 +14,10 @@
   },
   "packageManager": "pnpm@11.28.8",
   "bin": {
+    "lnr": "dist/bin/lnr.js",
+    "wcat-lnr": "dist/bin/lnr.js",
     "linear": "dist/bin/linear.js",
-    "wcat-linear": "dist/bin/linear.js"
+    "wcat-linear": "dist/bin/lnr.js"
   },
   "files": [
     "dist",
@@ -26,7 +28,7 @@
     "LICENSE"
   ],
   "scripts": {
-    "build": "node --experimental-strip-types scripts/from-config.ts --if-missing && node --experimental-strip-types scripts/generate.ts --if-missing && tsc --build --force && cli-dev bundle --bin dist/bin/linear.js",
+    "build": "node --experimental-strip-types scripts/from-config.ts --if-missing && node --experimental-strip-types scripts/generate.ts --if-missing && tsc --build --force && cli-dev bundle --bin dist/bin/lnr.js",
     "typecheck": "node --experimental-strip-types scripts/from-config.ts --if-missing && node --experimental-strip-types scripts/generate.ts --if-missing && tsc --build --force --emitDeclarationOnly && tsc -p tsconfig.test.json && tsc -p tsconfig.scripts.json",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
@@ -49,8 +51,8 @@
     "version:check": "cli-dev version && cli-dev changelog level",
     "version:sync": "cli-dev version --sync",
     "standards:check": "node config/wirecat/check.mjs",
-    "lint:commands": "pnpm build && node --experimental-strip-types scripts/sandboxed.ts cli-dev lint --cli dist/bin/linear.js",
-    "audit:commands": "pnpm build && node --experimental-strip-types scripts/sandboxed.ts cli-dev audit --family --cli dist/bin/linear.js --differences lint/audit-differences.json",
+    "lint:commands": "pnpm build && node --experimental-strip-types scripts/sandboxed.ts cli-dev lint --cli dist/bin/lnr.js",
+    "audit:commands": "pnpm build && node --experimental-strip-types scripts/sandboxed.ts cli-dev audit --family --cli dist/bin/lnr.js --differences lint/audit-differences.json",
     "deps:check": "pnpm peers check && node --experimental-strip-types scripts/one-cli-base.ts",
     "ci:quick": "pnpm typecheck && pnpm deps:check && pnpm lint:commands",
     "bootstrap": "pnpm lint:fix && pnpm generate && cli-contract contracts/plan.json --update && vitest run src/mcp.test.ts --update && pnpm lint:fix && pnpm generate && pnpm ci:quick",
@@ -63,7 +65,7 @@
   },
   "dependencies": {
     "@wirecat/cli-base": "3.2.5",
-    "@wirecat/cli-core": "3.12.0",
+    "@wirecat/cli-core": "3.12.12",
     "commander": "15.0.0",
     "valibot": "1.5.0"
   },

@@ -2,7 +2,7 @@
 
 # Linear API: integration, part 4
 
-## `linear api integration-slack-project-post [options]`
+## `lnr api integration-slack-project-post [options]`
 
 - What: Connects the Slack channel selected during OAuth to a project you can access. Choose notifications for project notifications or updates for project updates; each service can have one connection per project. The call also links the channel to the project and creates default notification settings if needed. Check the response for remaining bot or workspace setup.
 - Call: `mutation integrationSlackProjectPost`, effect: write
@@ -17,7 +17,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api integration-zendesk [options]`
+## `lnr api integration-zendesk [options]`
 
 - What: Connects Zendesk using an OAuth grant and creates or selects the user that authors internal notes. Requires the workspace's support integration plan feature. Reconnecting the same subdomain refreshes credentials and keeps existing settings; an archived connection is restored. Disconnect the current integration before switching to a different Zendesk subdomain.
 - Call: `mutation integrationZendesk`, effect: write
@@ -36,7 +36,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api integrations [options]`
+## `lnr api integrations [options]`
 
 - What: Integrations accessible to the caller, with cursor-based pagination.
 - Call: `query integrations`, effect: read

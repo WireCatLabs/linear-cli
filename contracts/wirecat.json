@@ -1,10 +1,10 @@
 {
   "wcat_manifest": 2,
-  "name": "linear",
+  "name": "lnr",
   "description": "Linear issues, projects and comments, copied into the local store for you and your agent",
   "docs_url": "https://github.com/WireCatLabs/linear-cli#readme",
   "package": "@wirecat/linear-cli",
-  "bin": "wcat-linear",
+  "bin": "wcat-lnr",
   "commands": [
     {
       "path": [
@@ -6965,7 +6965,7 @@
       "path": [
         "upgrade"
       ],
-      "summary": "upgrade linear with the package manager that installed it; --check only looks",
+      "summary": "upgrade lnr with the package manager that installed it; --check only looks",
       "effects": {
         "remote": "none",
         "local": "write"

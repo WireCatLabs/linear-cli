@@ -24,11 +24,11 @@ jobs:
       pack: ${{ inputs.pack || false }}
       bun-run: pnpm build && pnpm smoke:bun
       cli: true
-      bin: linear
+      bin: lnr
       platforms: ${{ inputs.pack || inputs.platforms || github.event_name == 'workflow_dispatch' }}
       platform-run: |
-        node dist/bin/linear.js commands --json >/dev/null
-        node dist/bin/linear.js doctor --json >/dev/null
+        node dist/bin/lnr.js commands --json >/dev/null
+        node dist/bin/lnr.js doctor --json >/dev/null
       # contracts:upgrade needs local state of the CLI's own and a published version to upgrade from (WC-TEST-14).
       # Once a CLI has both, it adds the script and removes this skip; see docs/dev/TESTING.md.
       skip: |
@@ -38,7 +38,7 @@ jobs:
       checks: |
         pnpm peers check
         node --experimental-strip-types scripts/one-cli-base.ts
-        pnpm exec cli-dev audit --family --cli dist/bin/linear.js --differences lint/audit-differences.json
+        pnpm exec cli-dev audit --family --cli dist/bin/lnr.js --differences lint/audit-differences.json
         pnpm smoke:node
 
   # WC-TOOL-6: engines allows ^22.16.0; node-ci.yml runs Node 24 only.

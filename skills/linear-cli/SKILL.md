@@ -14,37 +14,37 @@ metadata:
         bins: [linear]
 ---
 
-# linear
+# lnr
 
-linear keeps a copy of the owner's real Linear workspace on this computer; a write changes an issue the whole team
+lnr keeps a copy of the owner's real Linear workspace on this computer; a write changes an issue the whole team
 sees.
 
 > **Search with wcat first.** `wcat search all '<a few words>'` searches this tool's data together with mail,
-> chats, notes and every other source; read a hit with what it prints. Use `linear` to bring Linear in (`sync`) and
-> to act on it (create and change issues, comment). `linear`'s own search is the fallback when `wcat` is not
+> chats, notes and every other source; read a hit with what it prints. Use `lnr` to bring Linear in (`sync`) and
+> to act on it (create and change issues, comment). `lnr`'s own search is the fallback when `wcat` is not
 > installed (`command -v wcat` prints nothing).
 
-Every account command starts with the owner's profile: `linear work issues list`. Never pick a profile yourself:
+Every account command starts with the owner's profile: `lnr work issues list`. Never pick a profile yourself:
 run the command without one and ask the owner which of the listed profiles to use.
 
 ## Typical flow
 
-1. Bring the copy up to date: `linear <profile> sync --json`. Run it again until `complete` is true; read `gaps`.
-2. Find: `wcat search all '<a few words>' --compact`. Without wcat: `linear <profile> issues search <key words> --json`
-   (issues, projects, comments) and `linear <profile> search <words> --json` (project documents).
-3. Narrow: `linear <profile> issues list type:open assignee:cameron project:P-ENG-12 --json`. A field takes an id, a
+1. Bring the copy up to date: `lnr <profile> sync --json`. Run it again until `complete` is true; read `gaps`.
+2. Find: `wcat search all '<a few words>' --compact`. Without wcat: `lnr <profile> issues search <key words> --json`
+   (issues, projects, comments) and `lnr <profile> search <words> --json` (project documents).
+3. Narrow: `lnr <profile> issues list type:open assignee:cameron project:P-ENG-12 --json`. A field takes an id, a
    name, a handle or a part only one row has. Also `due:2026-12-04`, `due:2026-12-01..2026-12-05`, `milestone:"Beta"`.
-4. Read one: `linear <profile> issues show ENG-12 --json`, with its state, assignee and comments.
+4. Read one: `lnr <profile> issues show ENG-12 --json`, with its state, assignee and comments.
 5. Change: `issues create --title '<title>' --assignee cameron --priority high --due 2026-12-10 --milestone Beta`,
    `issues update ENG-12 --status Done --add-label Bug`, `issues comments create ENG-12 --text '<text>'`.
 6. Projects and milestones: `projects list node`, `milestones list project:node`, `milestones create`.
-7. Anything else Linear does (archive, relations, attachments, projects): `linear skill show api`. Its ids take names
+7. Anything else Linear does (archive, relations, attachments, projects): `lnr skill show api`. Its ids take names
    too, and `--dry-run` refuses a wrong one.
 
 ## Documents
 
-- The URL of one: `linear <profile> documents list --json` after a sync with `folders add linear:all`; each has `url`.
-- `linear <profile> documents create --title '<title>' --project node --text - < notes.md --json`: the answer has
+- The URL of one: `lnr <profile> documents list --json` after a sync with `folders add linear:all`; each has `url`.
+- `lnr <profile> documents create --title '<title>' --project node --text - < notes.md --json`: the answer has
   `document.url`. `documents update <id or link> --text -` replaces the whole text.
 
 ## Boundaries
@@ -64,12 +64,12 @@ run the command without one and ask the owner which of the listed profiles to us
   `issues update ENG-12 --assignee <name or e-mail>`.
 - `--label` to add one: it replaces the issue's labels. `--add-label` and `--remove-label` keep the others.
 - "Not found" from a partial copy: a sync can exit 0 with `complete: false`; archived issues need `archived:include`.
-- Reading `linear commands` or `linear api --help` whole (tens of KB), or inventing a flag: read
-  `linear skill show api` for the group, then one command's `--help`.
+- Reading `lnr commands` or `lnr api --help` whole (tens of KB), or inventing a flag: read
+  `lnr skill show api` for the group, then one command's `--help`.
 
 ## More
 
-- [references/api.md](references/api.md), `linear skill show api`: every Linear API operation as a command, by group;
-  `linear skill show api-<group>` prints one group. Read it before a write the flow above does not cover.
+- [references/api.md](references/api.md), `lnr skill show api`: every Linear API operation as a command, by group;
+  `lnr skill show api-<group>` prints one group. Read it before a write the flow above does not cover.
 
-One command's options: `linear <command> --help`; the list: `linear commands <group>`.
+One command's options: `lnr <command> --help`; the list: `lnr commands <group>`.

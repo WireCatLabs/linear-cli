@@ -21,12 +21,12 @@
 - `release-update-by-pipeline-by-access-key`
 - `releases`
 
-## `linear api latest-release-by-access-key`
+## `lnr api latest-release-by-access-key`
 
 - What: Returns the most recently completed or updated release for the pipeline associated with the access key.
 - Call: `query latestReleaseByAccessKey`, effect: read
 
-## `linear api recent-releases-by-access-key [options]`
+## `lnr api recent-releases-by-access-key [options]`
 
 - What: Returns releases for the pipeline associated with the access key, ordered with the most recently completed or updated first.
 - Call: `query recentReleasesByAccessKey`, effect: read
@@ -40,7 +40,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api release [options]`
+## `lnr api release [options]`
 
 - What: Fetch a single release by its UUID or slug identifier.
 - Call: `query release`, effect: read
@@ -52,7 +52,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api release-archive [options]`
+## `lnr api release-archive [options]`
 
 - What: Archives a release.
 - Call: `mutation releaseArchive`, effect: destructive
@@ -65,7 +65,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api release-complete [options]`
+## `lnr api release-complete [options]`
 
 - What: Completes the release identified by pipeline and version, or the latest started release when version is omitted. Completing a scheduled release may move its open issues to the next release, according to the pipeline’s rollover setting.
 - Call: `mutation releaseComplete`, effect: write
@@ -77,7 +77,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api release-complete-by-access-key [options]`
+## `lnr api release-complete-by-access-key [options]`
 
 - What: Marks a release as completed using an access key. If version is provided, completes that specific release; otherwise completes the most recent started release. The pipeline is inferred from the access key.
 - Call: `mutation releaseCompleteByAccessKey`, effect: write
@@ -89,7 +89,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api release-create [options]`
+## `lnr api release-create [options]`
 
 - What: Creates a new release in a pipeline. If no stage is specified, defaults to the first completed stage for continuous pipelines or the first started stage for scheduled pipelines.
 - Call: `mutation releaseCreate`, effect: write
@@ -101,7 +101,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api release-delete [options]`
+## `lnr api release-delete [options]`
 
 - What: Moves a release to trash for permanent deletion after the retention period. Use releaseUnarchive to restore it before deletion.
 - Call: `mutation releaseDelete`, effect: destructive
@@ -114,7 +114,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api release-search [options]`
+## `lnr api release-search [options]`
 
 - What: Search releases with optional text matching against name, version, and pipeline name. When no search term is provided, returns releases ordered by stage priority (started &gt; planned &gt; completed &gt; canceled).
 - Call: `query releaseSearch`, effect: read
@@ -128,7 +128,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api release-sync [options]`
+## `lnr api release-sync [options]`
 
 - What: Associates issues found in issue or pull request references with a release. Continuous pipelines create completed releases and reuse an existing version only when its commit SHA matches. Scheduled pipelines accumulate issues in an open release or use the supplied version. Existing issue associations are kept unless explicitly reverted in a scheduled pipeline.
 - Call: `mutation releaseSync`, effect: write
@@ -140,7 +140,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api release-sync-by-access-key [options]`
+## `lnr api release-sync-by-access-key [options]`
 
 - What: Syncs release data using an access key for CI/CD integration. The pipeline is automatically inferred from the access key's configured resources, so no pipeline ID is needed in the input.
 - Call: `mutation releaseSyncByAccessKey`, effect: write
@@ -152,7 +152,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api release-unarchive [options]`
+## `lnr api release-unarchive [options]`
 
 - What: Restores an archived or trashed release before it is permanently deleted. The release keeps its pipeline and saved issue associations.
 - Call: `mutation releaseUnarchive`, effect: write
@@ -164,7 +164,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api release-update [options]`
+## `lnr api release-update [options]`
 
 - What: Updates a release by ID. Omitted fields remain unchanged. A release cannot move to another pipeline.
 - Call: `mutation releaseUpdate`, effect: write
@@ -177,7 +177,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api release-update-by-pipeline [options]`
+## `lnr api release-update-by-pipeline [options]`
 
 - What: Updates a release by pipeline identifier. Finds the release by version, otherwise the latest started release or else the planned release with the earliest target date, and optionally transitions it to a new stage by name.
 - Call: `mutation releaseUpdateByPipeline`, effect: write
@@ -189,7 +189,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api release-update-by-pipeline-by-access-key [options]`
+## `lnr api release-update-by-pipeline-by-access-key [options]`
 
 - What: Updates a release by pipeline using an access key.
 - Call: `mutation releaseUpdateByPipelineByAccessKey`, effect: write
@@ -201,7 +201,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api releases [options]`
+## `lnr api releases [options]`
 
 - What: All releases in the workspace, with optional filtering and sorting.
 - Call: `query releases`, effect: read

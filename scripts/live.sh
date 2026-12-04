@@ -16,7 +16,7 @@ export WCLINEAR_CONFIG_DIR="$work/config" WCLINEAR_STATE_DIR="$work/state" WCLIN
 export MESSAGING_STORE="$work/wirecat.db"
 export DBUS_SESSION_BUS_ADDRESS="disabled:"
 unset WCLINEAR_TOKEN
-cli=(node "$root/dist/bin/linear.js")
+cli=(node "$root/dist/bin/lnr.js")
 
 pnpm --dir "$root" -s build >/dev/null
 # Set after the build, which needs the owner's pnpm store: a CLI that moves its folders on start must not see the

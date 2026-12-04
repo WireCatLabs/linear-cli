@@ -1,4 +1,4 @@
-import { providerNamed, serviceApiCall } from "@wirecat/cli-core"
+import { providerNamed, serviceApiCall, storeKeyOf } from "@wirecat/cli-core"
 import { type DocumentWords, documentIngestion, documentLibrary } from "@wirecat/cli-core/documents"
 import { API, configuration } from "../config.js"
 import { tokenOf } from "../context.js"
@@ -34,7 +34,7 @@ const external = (id: string) => `${id}.md`
 
 /**
  * cli-core's documents commands over Linear's documents, without their own sync: the tracker's `sync` runs it as its
- * second part, so one `linear sync` copies issues and documents under the one account session start checked.
+ * second part, so one `lnr sync` copies issues and documents under the one account session start checked.
  */
 export const linearDocuments = () =>
   documentLibrary<LinearFile>({
@@ -56,7 +56,7 @@ export const linearDocuments = () =>
     ingestion: (store) =>
       documentIngestion<LinearFile>(store, {
         provider: PROVIDER.name,
-        command: IDENTITY.command,
+        command: storeKeyOf(IDENTITY),
         externalId: external,
         catalogInput: (file) => ({
           externalId: external(file.id),

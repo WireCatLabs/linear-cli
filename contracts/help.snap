@@ -1,8 +1,8 @@
-linear — Linear issues, projects and comments, copied into the local store for you and your agent
+lnr — Linear issues, projects and comments, copied into the local store for you and your agent
 
-Usage: linear <profile> <command> [options]
+Usage: lnr <profile> <command> [options]
 Account commands start with your profile, a name you choose; none is ever assumed.
-For agents: linear skill show — read it before anything else
+For agents: lnr skill show — read it before anything else
 
 What you can do:
   sync                            copy what changed in Linear; your open issues become your tasks
@@ -17,7 +17,7 @@ What you can do:
 Search everything:    wcat search all '<words>' --compact   this tool's data with mail, chats and notes
 Other WireCat tools:  wcat --help
 
-Start here:   linear personal session start  (any profile name works)
-              linear session list            your profiles and their logged-in accounts
-Next:         linear commands                every command, by section
-              linear help options            output, offline, timeouts, dry run
+Start here:   lnr personal session start  (any profile name works)
+              lnr session list            your profiles and their logged-in accounts
+Next:         lnr commands                every command, by section
+              lnr help options            output, offline, timeouts, dry run

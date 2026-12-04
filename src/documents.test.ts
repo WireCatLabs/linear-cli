@@ -100,6 +100,9 @@ describe("one linear sync copies issues and the documents of the chosen projects
       )
       const kinds = found.items.map((hit) => ("kind" in hit ? `${hit.provider}:${hit.kind}` : "meeting"))
       expect(kinds).toEqual(expect.arrayContaining(["linear:document", "linear:issue"]))
+      // Saved under the name the command had before lnr, so the rename finds every earlier profile.
+      const profiles = await store.accounts.profiles()
+      expect(Object.keys(profiles)).toEqual(["linear"])
     } finally {
       await store.close()
     }

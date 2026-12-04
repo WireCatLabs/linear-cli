@@ -18,7 +18,7 @@
 - `integration-slack-personal`
 - `integration-slack-post`
 
-## `linear api integration-microsoft-teams [options]`
+## `lnr api integration-microsoft-teams [options]`
 
 - What: Connects the Microsoft tenant identified by the OAuth grant to this Linear workspace. An archived connection to the same tenant is restored. Multiple tenants require the corresponding plan feature, and a tenant cannot be actively connected to another Linear workspace. Personal Microsoft accounts are linked separately with integrationMicrosoftPersonalConnect.
 - Call: `mutation integrationMicrosoftTeams`, effect: write
@@ -31,7 +31,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api integration-request [options]`
+## `lnr api integration-request [options]`
 
 - What: Records interest in an integration that is not currently available. No authentication is required, and this does not create an integration or start an installation. Success means the request was accepted for analytics; it does not promise that the integration will be built.
 - Call: `mutation integrationRequest`, effect: write
@@ -43,7 +43,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api integration-salesforce [options]`
+## `lnr api integration-salesforce [options]`
 
 - What: Connects Salesforce using an OAuth grant and verifies that the authorizing user can access the Linear managed package, including its required license. Requires the workspace's enterprise integration plan feature. Reconnecting an active connection to the same subdomain refreshes credentials while keeping settings and templates; restoring an archived connection runs setup again. Disconnect first to switch to a different Salesforce subdomain.
 - Call: `mutation integrationSalesforce`, effect: write
@@ -58,7 +58,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api integration-sentry-connect [options]`
+## `lnr api integration-sentry-connect [options]`
 
 - What: Connects a Sentry installation by exchanging its grant code and confirming installation with Sentry. The workspace can have one active Sentry connection. The new connection initially enables completing linked Linear issues when Sentry issues are resolved and reopening them when Sentry issues are unresolved.
 - Call: `mutation integrationSentryConnect`, effect: write
@@ -71,7 +71,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api integration-slack [options]`
+## `lnr api integration-slack [options]`
 
 - What: Connects a Slack workspace to the main Linear Slack app using an OAuth grant. Reconnecting an archived connection restores it with fresh credentials. Connecting multiple Slack workspaces requires the corresponding plan feature; the same Slack workspace cannot have two active connections or belong to another Linear workspace's connection.
 - Call: `mutation integrationSlack`, effect: write
@@ -86,7 +86,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api integration-slack-asks [options]`
+## `lnr api integration-slack-asks [options]`
 
 - What: Connects a Slack workspace to the Linear Asks app for issue intake. Requires a workspace plan with Asks access. An archived connection to the same Slack workspace is restored with fresh credentials. Multiple Slack workspaces require the corresponding plan feature, and each Slack workspace can be connected to Asks in only one Linear workspace.
 - Call: `mutation integrationSlackAsks`, effect: write
@@ -100,7 +100,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api integration-slack-custom-view-notifications [options]`
+## `lnr api integration-slack-custom-view-notifications [options]`
 
 - What: Connects the Slack channel selected during OAuth to a custom view and creates default notification settings if needed. You must be able to edit the view, and the view cannot already have this type of Slack connection. Check the response for remaining bot or workspace setup.
 - Call: `mutation integrationSlackCustomViewNotifications`, effect: write
@@ -114,7 +114,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api integration-slack-customer-channel-link [options]`
+## `lnr api integration-slack-customer-channel-link [options]`
 
 - What: Links a customer to a public or private Slack channel in a connected Asks workspace. Both the customer and channel must be unlinked.
 - Call: `mutation integrationSlackCustomerChannelLink`, effect: write
@@ -128,7 +128,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api integration-slack-import-emojis [options]`
+## `lnr api integration-slack-import-emojis [options]`
 
 - What: Queues an import of custom emoji from Slack using the OAuth grant. Success confirms scheduling.
 - Call: `mutation integrationSlackImportEmojis`, effect: write
@@ -141,7 +141,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api integration-slack-or-asks-update-slack-team-name [options]`
+## `lnr api integration-slack-or-asks-update-slack-team-name [options]`
 
 - What: Fetches the current Slack workspace name and updates the name stored on an active Slack or Asks integration. This refreshes Linear's display name; it does not rename the workspace in Slack. A valid integration token is required.
 - Call: `mutation integrationSlackOrAsksUpdateSlackTeamName`, effect: write
@@ -153,7 +153,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api integration-slack-org-project-updates-post [options]`
+## `lnr api integration-slack-org-project-updates-post [options]`
 
 - What: Connects the Slack channel selected during OAuth to receive project updates from across the workspace. Requires integration-management permission. Check addBot and the nudge fields in the response for any remaining Slack setup.
 - Call: `mutation integrationSlackOrgProjectUpdatesPost`, effect: write
@@ -166,7 +166,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api integration-slack-personal [options]`
+## `lnr api integration-slack-personal [options]`
 
 - What: Links your Slack account for personal notifications and opens a direct message with the Linear app. The Slack workspace must already have a Slack or Asks connection. You can have one active personal Slack connection, and the same Slack account cannot be linked to another user in this Linear workspace. An archived connection owned by you can be restored.
 - Call: `mutation integrationSlackPersonal`, effect: write
@@ -179,7 +179,7 @@
 | `--body <json>` | no | the request body as JSON; - reads it from stdin |
 | `--body-file <path>` | no | the request body from a JSON file; - is stdin |
 
-## `linear api integration-slack-post [options]`
+## `lnr api integration-slack-post [options]`
 
 - What: Connects the Slack channel selected during OAuth to a Linear team and creates its default notification settings if needed. Requires permission to manage the team, and each team can have one such connection. Direct messages are not supported. Check addBot and the nudge fields in the response for any remaining Slack setup.
 - Call: `mutation integrationSlackPost`, effect: write

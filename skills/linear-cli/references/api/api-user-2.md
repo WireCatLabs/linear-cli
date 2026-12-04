@@ -2,7 +2,7 @@
 
 # Linear API: user, part 2
 
-## `linear api users [options]`
+## `lnr api users [options]`
 
 - What: Users in the workspace, with filtering and pagination. Disabled accounts are excluded unless includeDisabled is true.
 - Call: `query users`, effect: read
