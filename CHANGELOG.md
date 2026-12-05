@@ -2,6 +2,13 @@
 
 Notable changes to `@wirecat/linear-cli`. One section per version, newest first.
 
+## 0.11.0 — 05.12.2026
+
+### Removed
+
+- **The `linear` command.** It has run `lnr` with a warning since 0.10.0. Run `lnr` instead; an agent's old `linear`
+  MCP server needs `lnr <profile> mcp add claude-code` (or `codex`). `wcat linear` still works.
+
 ## 0.10.0 — 04.12.2026
 
 ### Changed — may break callers
