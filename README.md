@@ -79,9 +79,8 @@ lnr work sync                   # copy your teams, projects, issues and comments
 lnr work issues list type:started
 ```
 
-**The command was `linear` before.** `linear` still works until 0.11.0. It prints a warning and runs `lnr`, with
-the same profiles, sign-ins and copied issues. An agent that runs `linear mcp serve` keeps working too. Run
-`lnr work mcp add claude-code` once, and then remove the old `linear` server from that agent.
+**The command was `linear` before 0.10.0.** Run `lnr` instead. If an agent still has a `linear` MCP server, run
+`lnr work mcp add claude-code` (or `codex`) and remove the old one.
 
 `work` is a profile, a name you choose for one Linear workspace. It is the first word of every command that uses an
 account, and none is ever assumed.

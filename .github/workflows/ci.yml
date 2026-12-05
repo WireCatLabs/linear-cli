@@ -132,7 +132,7 @@ jobs:
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - env:
           GH_TOKEN: ${{ github.token }}
-        run: pnpm exec cli-dev repo-check --cli linear
+        run: pnpm exec cli-dev repo-check --cli lnr
 
   version:
     if: github.event_name == 'pull_request'
