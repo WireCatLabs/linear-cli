@@ -16,7 +16,6 @@
   "bin": {
     "lnr": "dist/bin/lnr.js",
     "wcat-lnr": "dist/bin/lnr.js",
-    "linear": "dist/bin/linear.js",
     "wcat-linear": "dist/bin/lnr.js"
   },
   "files": [

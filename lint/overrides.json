@@ -1,9 +1,1 @@
-[
-  {
-    "rule": "wcat-bin-name",
-    "target": "package.json \"bin\" linear",
-    "reason": "the old name, kept one minor release after the rename to lnr: it prints a warning and runs lnr, so it needs a file of its own; wcat-linear runs lnr itself, like wcat-github in github-cli",
-    "owner": "@leemour",
-    "review_after": "2027-01-15"
-  }
-]
+[]

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict"
-import { execFileSync, spawnSync } from "node:child_process"
+import { execFileSync } from "node:child_process"
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join, resolve } from "node:path"
@@ -91,17 +91,7 @@ try {
     assert.ok(names.includes(root), `${root} is missing from the installed package`)
   assert.equal(JSON.parse(run(["doctor", "--json"])).item.version, version)
   assert.match(run(["skill", "show"]), /name: linear-cli/)
-  const old = spawnSync(process.execPath, [join(installed, "node_modules", name, "dist/bin/linear.js"), "--version"], {
-    cwd: temp,
-    env,
-    encoding: "utf8",
-    timeout: 20000,
-  })
-  assert.equal(old.stdout.trim(), version)
-  assert.match(old.stderr, /linear is now lnr/)
-  console.log(
-    `installed ${name}@${version}: help, version, commands, doctor and skill answer offline; linear warns and runs lnr`,
-  )
+  console.log(`installed ${name}@${version}: help, version, commands, doctor and skill answer offline`)
 } finally {
   rmSync(temp, { recursive: true, force: true })
 }
