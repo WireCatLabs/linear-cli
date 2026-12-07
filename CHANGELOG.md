@@ -2,6 +2,13 @@
 
 Notable changes to `@wirecat/linear-cli`. One section per version, newest first.
 
+## 0.11.1 — 07.12.2026
+
+### Fixed
+
+- **The agent skill names the `lnr` command.** Its metadata still asked for a `linear` command, which 0.11.0 removed,
+  so OpenClaw could take the skill for unusable. It now asks for `lnr`.
+
 ## 0.11.0 — 05.12.2026
 
 ### Removed
