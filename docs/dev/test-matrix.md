@@ -7,7 +7,7 @@ ran it · ⛔ not tested offline, with the reason and where it is checked instea
 Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 [TESTING.md](TESTING.md) for how, and for the states and failures that cut across commands.
 
-**2789 ✅ · 94 ⛔ · 0 ❌** — 592 commands, 2291 options.
+**2789 ✅ · 99 ⛔ · 0 ❌** — 592 commands, 2296 options.
 
 | Command | Option | | Note |
 |---|---|---|---|
@@ -2748,6 +2748,11 @@ Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 | `issues list` |  | ✅ |  |
 | `issues list` | `--limit` | ✅ |  |
 | `issues list` | `--page` | ✅ |  |
+| `issues list` | `--state` | ⛔ | hidden, and refused while its arguments are parsed, before a run the trace sees; src/agents.test.ts checks that each refusal names the query term that does the same |
+| `issues list` | `--label` | ⛔ | hidden, and refused while its arguments are parsed, before a run the trace sees; src/agents.test.ts checks that each refusal names the query term that does the same |
+| `issues list` | `--assignee` | ⛔ | hidden, and refused while its arguments are parsed, before a run the trace sees; src/agents.test.ts checks that each refusal names the query term that does the same |
+| `issues list` | `--since` | ⛔ | hidden, and refused while its arguments are parsed, before a run the trace sees; src/agents.test.ts checks that each refusal names the query term that does the same |
+| `issues list` | `--search` | ⛔ | hidden, and refused while its arguments are parsed, before a run the trace sees; src/agents.test.ts checks that each refusal names the query term that does the same |
 | `issues show` |  | ✅ |  |
 | `issues search` |  | ✅ |  |
 | `issues search` | `--limit` | ✅ |  |

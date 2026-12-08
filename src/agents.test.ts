@@ -82,6 +82,22 @@ it("finds issues by a handle, a part of a project's name and a due day, with the
   expect((await cli("milestones", "list", "project:node")).body?.items).toHaveLength(2)
 })
 
+it("refuses a filter option on issues list and names the query term that does the same", async () => {
+  const { cli } = await named()
+  const terms = {
+    "--state": "is:open",
+    "--label": "label:<name>",
+    "--assignee": "assignee:<name>",
+    "--since": "updated>=7d",
+    "--search": "issues search <words>",
+  }
+  for (const [option, term] of Object.entries(terms)) {
+    const refused = await cli("issues", "list", option, "x")
+    expect(refused.body?.items, option).toBeUndefined()
+    expect(refused.err, option).toContain(term)
+  }
+})
+
 it("asks Linear for a project by the id only its site shows", async () => {
   const { cli, asked } = await named()
   const missing = await cli("issues", "list", "project:P-ENG-124")

@@ -6636,7 +6636,7 @@
         "issues",
         "assign"
       ],
-      "summary": "make an issue the owner's task, whoever it is assigned to: the task points…",
+      "summary": "make an issue the owner's task on this computer, whoever it is assigned to,…",
       "effects": {
         "remote": "none",
         "local": "write"
@@ -6944,7 +6944,7 @@
         "mcp",
         "add"
       ],
-      "summary": "add this profile's local MCP server to Codex or Claude Code",
+      "summary": "add this profile's local MCP server to Codex, Claude Code or Hermes Agent",
       "effects": {
         "remote": "none",
         "local": "write"
