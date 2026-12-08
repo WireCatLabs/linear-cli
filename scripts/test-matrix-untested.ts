@@ -44,6 +44,13 @@ export const UNTESTED: { command: string; option?: string; reason: string }[] = 
       "hidden, and refused while its arguments are parsed, before a run the trace sees; src/documents.test.ts runs " +
       "it and cli-core's tracker documents-sync tests check the refusal",
   },
+  ...["--state", "--label", "--assignee", "--since", "--search"].map((option) => ({
+    command: "issues list",
+    option,
+    reason:
+      "hidden, and refused while its arguments are parsed, before a run the trace sees; src/agents.test.ts checks " +
+      "that each refusal names the query term that does the same",
+  })),
   { command: "memories extract", reason: MODEL },
   ...["--scope", "--tab", "--yes"].map((option) => ({ command: "memories extract", option, reason: MODEL })),
   {
