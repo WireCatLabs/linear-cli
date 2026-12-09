@@ -2,6 +2,36 @@
 
 Notable changes to `@wirecat/linear-cli`. One section per version, newest first.
 
+## 0.12.0 — 09.12.2026
+
+### Added
+
+- **`lnr <profile> account remove`.** Removes a profile from this computer: its API key from the keyring, its section
+  of the config file, its chosen projects and the files cli-core keeps for it. Say what happens to the issues and
+  documents it copied: `--keep-data` leaves them searchable, `--delete-data` deletes them. `--dry-run` lists what
+  would go and changes nothing. Linear keeps the API key itself; revoke it in Linear's settings. WireCat Desktop uses
+  this command to remove an account (WC-ACCT-14).
+
+### Changed — may break callers
+
+- **`readonly` stops only a change of the service, in the terminal and over MCP alike** (cli-core 3.18 and 3.19). A
+  change that stays on this computer, such as tags, notes or an export, now counts as a read and runs through the MCP
+  read tool. The terminal checks the profile's levels before every command, as MCP does, so `deny` on a key now stops
+  the command in a terminal too.
+- **`mcp add` installs a profile that may write without `--allow-writes`** (cli-core 3.20). It says on stderr how many
+  tools may write and how to turn writes off. `--allow-writes` is still accepted and does nothing.
+
+### Fixed
+
+- **Fewer "database is locked" waits in a store shared with other WireCat tools** (cli-core 3.20.3 and 3.20.4). Store
+  writes hold the write lock for less time, and on a slow disk the write-ahead log is synced outside the lock.
+- **`serve` no longer keeps one CPU core busy** (cli-core 3.19.2).
+- Built on @wirecat/cli-core 3.20.4 and @wirecat/cli-base 3.5.0 (were 3.17.5 and 3.3.2).
+- **Sign-in asks for a Linear key with Read and Write access.** `lnr` reads and writes by default, but the install
+  steps, the README and WireCat Desktop's sign-in text suggested a key with Read access alone, so an agent could not
+  change an issue even where your settings allowed it. To keep `lnr` read only, run `lnr config set writes off`, or
+  give the key Read access alone. See [installation](docs/installation.md#make-a-personal-api-key).
+
 ## 0.11.2 — 08.12.2026
 
 ### Fixed
