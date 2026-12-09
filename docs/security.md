@@ -4,7 +4,8 @@ Give your agent your Linear issues without giving away your API key or more acce
 your system keyring and goes only to Linear. The copy of your workspace stays on your computer.
 
 Your agent reads what your key can see. It changes only what your key's access and your profile's permissions allow.
-A key with **Read** access can never change anything in Linear.
+[Install](installation.md) suggests a key with **Read** and **Write** access. A key with **Read** access alone can never
+change anything in Linear, and `lnr config set writes off` stops every write of `lnr` whatever the key allows.
 
 **On this page:**
 

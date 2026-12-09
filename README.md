@@ -85,9 +85,10 @@ lnr work issues list type:started
 `work` is a profile, a name you choose for one Linear workspace. It is the first word of every command that uses an
 account, and none is ever assumed.
 
-**The API key.** In Linear, open Settings → Account → Security & access and make a personal API key. Read access is
-enough to sync. Give it Write if your agent should change issues. `session start` asks for it without showing it and
-keeps it in the system keyring.
+**The API key.** In Linear, open Settings → Account → Security & access and make a personal API key with
+Read and Write access, so your agent can both read and change issues. `session start` asks for it without showing it
+and keeps it in the system keyring. To keep `lnr` read only, run `lnr config set writes off`, or give the key Read
+access alone.
 
 You need Node.js 22.16 or a later 22.x, or Node.js 24 or later. `lnr doctor` needs no network and shows what is set
 up.

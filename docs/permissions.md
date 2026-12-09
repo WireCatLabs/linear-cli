@@ -62,8 +62,10 @@ lnr work issues update ENG-12 --assignee anna@example.com --dry-run
 
 Any of these keeps writes yours:
 
-- **A Read key.** Make the Linear key with **Read** access only, as [install](installation.md) shows. Linear itself then
-  refuses every write.
+- **The writes switch.** `lnr config set writes off` stops every write of `lnr`, on every profile. Turning it back on
+  works only at a terminal or in WireCat Desktop, never from an agent's run.
+- **A Read key.** Make the Linear key with **Read** access only, instead of the **Read** and **Write** that
+  [install](installation.md) suggests. Linear itself then refuses every write.
 - **`api` at `readonly`.** `lnr work config set permissions.api readonly`. Every read still works, and every write
   is refused: the issue commands send through the same operations.
 - **No deletes.** `lnr work config set permissions.linear.delete deny` stops every delete and leaves other writes as
