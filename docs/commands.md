@@ -107,6 +107,30 @@ lnr session list
 
 **Example:** `lnr session list`, `lnr session list --json`
 
+## `lnr account`
+
+this profile on this computer
+
+### `lnr account remove`
+
+sign the profile out, then forget it on this computer: its settings, its saved sign-in and its files; --keep-data leaves its messages in the store, where search still finds them, --delete-data deletes them; asks first, or --yes
+
+**Changes something on this computer only.**
+
+```sh
+lnr account remove [options]
+```
+
+| Option | What it does |
+|---|---|
+| `--keep-data` | leave what the store holds of this account, still searchable. |
+| `--delete-data` | delete what the store and the tool's own files hold of this account. |
+| `--dry-run` | list what it would remove and keep, and change nothing. |
+
+**Returns:** account removal — profile, data, dry_run, account, revoked, config_file, removed, kept; every field: lnr commands info account remove
+
+**Example:** `lnr personal account remove --keep-data --dry-run`, `lnr personal account remove --delete-data --yes`
+
 ## `lnr api`
 
 the raw Linear API, one command per operation of its GraphQL schema
