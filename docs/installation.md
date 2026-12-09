@@ -47,8 +47,9 @@ Linear describes these steps on its page about the [API and webhooks](https://li
 
 1. In Linear, open [Settings → Account → Security & access](https://linear.app/settings/account/security).
 2. Create a new personal API key and give it a name, such as `WireCat`.
-3. Choose its access. **Read** is enough to copy and search the workspace. Add **Write** if your agent may create and
-   change issues. You can also limit the key to some teams.
+3. Choose its access: **Read** and **Write**, so your agent can copy and search the workspace and also create and
+   change issues. You can also limit the key to some teams. To keep `lnr` read only, give the key **Read** alone, or
+   keep both and run `lnr config set writes off` after you install it.
 4. Copy the key. Linear shows it only once.
 
 ## In WireCat Desktop

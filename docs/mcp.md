@@ -56,7 +56,8 @@ at a terminal to answer `ask`, so every write goes ahead, and your MCP client is
 
 Two things stop a write. Use at least one before you add the server:
 
-- **The key's access.** A Linear key with only **Read** access cannot write: Linear refuses it.
+- **The writes switch.** `lnr config set writes off` stops every write of `lnr`, on every profile, for you, scripts
+  and agents alike. A Linear key with only **Read** access does the same on Linear's side.
 - **The profile's permissions.** This line keeps every `api` write away from any agent on this profile, the issue
   writes included, and reads still work:
 
