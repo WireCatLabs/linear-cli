@@ -72,7 +72,7 @@ In [WireCat Desktop](https://wirecat.dev/en/download), add Linear from the tool 
 when it asks. Or in a terminal:
 
 ```sh
-npm install -g @wirecat/linear-cli
+pnpm add -g @wirecat/linear-cli   # or: npm install -g @wirecat/linear-cli
 lnr skill install               # the agent skill, for Claude Code, Codex, Gemini CLI and OpenClaw
 lnr work session start          # paste your Linear personal API key
 lnr work sync                   # copy your teams, projects, issues and comments
