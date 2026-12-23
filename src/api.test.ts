@@ -145,6 +145,16 @@ it.each(API.manifest.operations.map((operation) => [operation.command, operation
   },
 )
 
+it("api fails when Linear answers success: false, whose errors list is empty", async () => {
+  const operation = API.manifest.operations.find(({ id }) => id === "issueArchive")
+  if (!operation) throw new Error("the schema no longer has issueArchive")
+  withPermissions({ api: "allow", ...Object.fromEntries(deleteKeys.map((key) => [key, "allow"])) })
+  const service = { fetch: async () => Response.json({ data: { issueArchive: { success: false, lastSyncId: 1 } } }) }
+  const ran = await runCli(["personal", "api", operation.command, ...argsOf(operation), "--json"], { service })
+  expect(ran.code).not.toBe(0)
+  expect(ran.json()).toMatchObject({ error: { code: "provider_error", reason: "provider.unsuccessful" } })
+})
+
 const destructive = API.manifest.operations.filter((operation) => operation.effect === "destructive")
 
 // A service whose API only reads has no delete to check.
