@@ -210,8 +210,12 @@ export const linearDocumentSource = (
             metadata = known ?? documentFile(row)
             markdown = typeof row.content === "string" ? row.content : ""
           }
-          const cut = maxChars === undefined ? markdown : markdown.slice(0, maxChars)
-          return { metadata: metadata as LinearFile, markdown: cut, text: cut, tabs: [] }
+          if (maxChars !== undefined && markdown.length > maxChars)
+            throw new CliError("validation_error", "the document is longer than the text limit", {
+              reason: "source.text-limit",
+              text_limit: maxChars,
+            })
+          return { metadata: metadata as LinearFile, markdown, text: markdown, tabs: [] }
         },
       }
     },

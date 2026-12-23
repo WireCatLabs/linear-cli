@@ -6,7 +6,7 @@ import { afterEach, expect, it } from "vitest"
 import { API } from "./config.js"
 import { definitions } from "./generated/definitions.js"
 import { IDENTITY } from "./identity.js"
-import { FAKE_API_TOKEN as FAKE_TOKEN } from "./testing/fake-api.js"
+import { accepting, FAKE_API_TOKEN as FAKE_TOKEN } from "./testing/fake-api.js"
 import { runCli } from "./testing/harness.js"
 
 const configFile = join(process.env.WCLINEAR_CONFIG_DIR ?? "", "config.json")
@@ -26,12 +26,14 @@ type Operation = (typeof API.manifest.operations)[number]
 
 // The fake checks each call's document against the schema (the operation, the selection, the variables) and the key.
 const fake = () =>
-  graphqlFake({
-    operations: API.manifest.operations,
-    definitions,
-    url: manifestBaseUrl(API.manifest),
-    auth: { header: "Authorization", value: FAKE_TOKEN },
-  })
+  accepting(
+    graphqlFake({
+      operations: API.manifest.operations,
+      definitions,
+      url: manifestBaseUrl(API.manifest),
+      auth: { header: "Authorization", value: FAKE_TOKEN },
+    }),
+  )
 
 const deleteKeys = [
   ...new Set(
@@ -142,6 +144,16 @@ it.each(API.manifest.operations.map((operation) => [operation.command, operation
     expect(service.refusals).toEqual([])
   },
 )
+
+it("api fails when Linear answers success: false, whose errors list is empty", async () => {
+  const operation = API.manifest.operations.find(({ id }) => id === "issueArchive")
+  if (!operation) throw new Error("the schema no longer has issueArchive")
+  withPermissions({ api: "allow", ...Object.fromEntries(deleteKeys.map((key) => [key, "allow"])) })
+  const service = { fetch: async () => Response.json({ data: { issueArchive: { success: false, lastSyncId: 1 } } }) }
+  const ran = await runCli(["personal", "api", operation.command, ...argsOf(operation), "--json"], { service })
+  expect(ran.code).not.toBe(0)
+  expect(ran.json()).toMatchObject({ error: { code: "provider_error", reason: "provider.unsuccessful" } })
+})
 
 const destructive = API.manifest.operations.filter((operation) => operation.effect === "destructive")
 

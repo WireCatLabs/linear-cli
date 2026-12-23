@@ -75,7 +75,13 @@ export const documentWrites = (references: ServiceApiReferences, write: ServiceA
         { path: {}, query: {}, headers: {}, fields: {}, body: JSON.stringify(body) },
         { keys: [commandPath(this).replaceAll(" ", "."), ...keys] },
       )
-      const { document } = result as { document?: Record<string, unknown> }
+      const { document, success } = result as { document?: Record<string, unknown>; success?: boolean }
+      if (success === false)
+        throw new CliError(
+          "provider_error",
+          `Linear answered success: false to ${operation.command}: it did not make the change`,
+          { retryable: false },
+        )
       if (!document)
         throw new CliError("invalid_response", "Linear answered with no document; look before writing again")
       renderAnswer(this, outputFor(this), itemOf(snakeKeys({ operation_id, document })))
