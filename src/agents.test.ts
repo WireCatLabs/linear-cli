@@ -12,7 +12,10 @@ const ELSEWHERE = /\b(documentCreate|documentUpdate|project)\(/
 // One profile per test: the requests' pace is kept per profile, and a second sync on one would wait for it.
 let tests = 0
 
-const setup = async (arrange: (tracker: TrackerManifestFake) => void) => {
+const setup = async (
+  arrange: (tracker: TrackerManifestFake) => void,
+  answer: (body: string) => Response | undefined = () => undefined,
+) => {
   const keyring = memoryKeyring()
   const profile = `agent${++tests}`
   const tracker = trackerManifestFake(SOURCE, { api: API.manifest, definitions })
@@ -23,6 +26,8 @@ const setup = async (arrange: (tracker: TrackerManifestFake) => void) => {
   const fetch = async (input: string | URL | Request, init?: RequestInit) => {
     const body = String(init?.body ?? "")
     asked.push(body)
+    const own = answer(body)
+    if (own) return own
     return ELSEWHERE.test(body) ? rest.fetch(input, init) : tracker.fetch(input, init)
   }
   const cli = async (...args: string[]) => {
@@ -187,6 +192,21 @@ it("documents create and update answer the document's url, and take the project 
   const preview = await cli("documents", "create", "--title", "Notes", "--project", "nowhere", "--dry-run")
   expect(preview.code).not.toBe(0)
   expect((await cli("documents", "update", link)).err).toContain("--title, --text or --project")
+})
+
+it("documents update fails when Linear answers success: false, though it names the document", async () => {
+  const { cli } = await setup(
+    () => undefined,
+    (body) =>
+      body.includes("documentUpdate(")
+        ? Response.json({ data: { documentUpdate: { success: false, document: { id: "d-1", url: "https://x" } } } })
+        : undefined,
+  )
+  const id = "00000000-0000-4000-8000-000000000000"
+  const refused = await cli("documents", "update", id, "--title", "Example")
+  expect(refused.code).not.toBe(0)
+  expect(refused.body).toBeUndefined()
+  expect(refused.err).toContain("success: false")
 })
 
 it("milestones, an issue's comments, and every field of a create and a label change, previewed", async () => {

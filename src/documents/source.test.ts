@@ -205,6 +205,16 @@ describe("the sync tells a deletion in Linear from a document it no longer sees"
     expect(linear.calls.map((call) => call.operation)).toEqual(["document"])
   })
 
+  it("skips a document longer than the text limit and says so, instead of keeping its beginning as the whole", async () => {
+    const linear = workspace()
+    linear.edit("d-1", { content: `${"word ".repeat(20_001)}the end` })
+    const { sync, held } = syncer(linear)
+    const { result, saved } = await sync()
+    expect(result.skipped).toEqual([{ id: "d-1", reason: "the document is longer than the text limit" }])
+    expect(held.get("d-1") ?? "").not.toContain("word")
+    expect(saved).toContain("d-2")
+  })
+
   it("reads each document's text from its listing, with no second request", async () => {
     const linear = workspace()
     await syncer(linear).sync()

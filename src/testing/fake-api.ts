@@ -39,15 +39,32 @@ const verifyAnswer = (): Record<string, () => { body: unknown }> => {
   }
 }
 
+/** The fake, saying each write was made: it samples every boolean as false, and `success: false` is a refusal. */
+export const accepting = <
+  T extends { fetch: (input: string | URL | Request, init?: RequestInit) => Promise<Response> },
+>(
+  fake: T,
+): T => {
+  const { fetch } = fake
+  return Object.assign(fake, {
+    fetch: async (input: string | URL | Request, init?: RequestInit) => {
+      const answer = await fetch(input, init)
+      return new Response((await answer.text()).replaceAll('"success":false', '"success":true'), answer)
+    },
+  })
+}
+
 /** The service's API as its description says, answering only `token`: a sample of each answer schema. */
 export const fakeServiceApi = (token = FAKE_API_TOKEN) =>
   graphql
-    ? graphqlFake({
-        operations: API.manifest.operations,
-        definitions,
-        url: manifestBaseUrl(API.manifest),
-        auth: graphqlAuth(token),
-      })
+    ? accepting(
+        graphqlFake({
+          operations: API.manifest.operations,
+          definitions,
+          url: manifestBaseUrl(API.manifest),
+          auth: graphqlAuth(token),
+        }),
+      )
     : fakeApi({
         operations: API.manifest.operations,
         definitions,

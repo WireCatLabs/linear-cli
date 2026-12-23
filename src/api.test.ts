@@ -6,7 +6,7 @@ import { afterEach, expect, it } from "vitest"
 import { API } from "./config.js"
 import { definitions } from "./generated/definitions.js"
 import { IDENTITY } from "./identity.js"
-import { FAKE_API_TOKEN as FAKE_TOKEN } from "./testing/fake-api.js"
+import { accepting, FAKE_API_TOKEN as FAKE_TOKEN } from "./testing/fake-api.js"
 import { runCli } from "./testing/harness.js"
 
 const configFile = join(process.env.WCLINEAR_CONFIG_DIR ?? "", "config.json")
@@ -26,12 +26,14 @@ type Operation = (typeof API.manifest.operations)[number]
 
 // The fake checks each call's document against the schema (the operation, the selection, the variables) and the key.
 const fake = () =>
-  graphqlFake({
-    operations: API.manifest.operations,
-    definitions,
-    url: manifestBaseUrl(API.manifest),
-    auth: { header: "Authorization", value: FAKE_TOKEN },
-  })
+  accepting(
+    graphqlFake({
+      operations: API.manifest.operations,
+      definitions,
+      url: manifestBaseUrl(API.manifest),
+      auth: { header: "Authorization", value: FAKE_TOKEN },
+    }),
+  )
 
 const deleteKeys = [
   ...new Set(
