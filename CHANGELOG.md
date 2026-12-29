@@ -2,6 +2,36 @@
 
 Notable changes to `@wirecat/linear-cli`. One section per version, newest first.
 
+## 0.14.0 — 29.12.2026
+
+### Changed — may break callers
+
+- **`session end` fails when the keyring is locked** (cli-core 3.23.0), with `provider_unavailable` and reason
+  `credentials.unreachable` (exit 12). It answered that nothing was signed in, with exit 0, and the sign-in was there
+  again after the unlock. Watch for: a script that signs out must unlock the keyring first and run it again.
+- **A change Linear answers with `success: false` fails**, in `documents create`, `documents update` and every `api`
+  command that writes, with exit 11. They printed the answer as if the change had been made, because Linear sends it with
+  no error. Watch for: a script that read such an answer from stdout now gets an error.
+- **`sync` lists a document of more than a million characters under `skipped`**, with the reason in words. It kept the
+  first million as if they were all of it. Watch for: such a document is found by its name only, also one that was
+  copied before, from the next time `sync` reads it.
+- **An answer of Linear without its list carries the reason `source.no-list`.** It carried the general reason of its
+  code. Watch for: a script that matched the general reason must match this one.
+
+### Fixed
+
+- **A sync stops at the first refusal of the sign-in or the pace** (cli-core 3.23.0). After a 401 or a 429 it asked for
+  every document left and listed the same refusal for each. It now names it once, in `errors` and `stopped`, and the next
+  sync goes on with the documents left.
+- **A service that is down is no longer reported as a locked keyring** (cli-base 3.9.0). The error's reason is
+  `provider.unavailable`; since the last version it was `credentials.unreachable`.
+- **A connection that breaks while an answer is read is `network_error` or `timeout`**, not an internal error.
+- Built on @wirecat/cli-core 3.23.1 and @wirecat/cli-base 3.9.0 (were 3.22.0 and 3.8.0).
+- **`sync` saves comments again** (cli-core 3.23.1). It stopped at
+  `UNIQUE constraint failed: involvement_pending.indexable_type, involvement_pending.id` when a comment it had already
+  copied was waiting for its search words, and failed the same way on every next run. The first command of this version
+  moves the local store to version 96; older WireCat tools go on reading and writing it.
+
 ## 0.13.0 — 14.12.2026
 
 ### Changed — may break callers
